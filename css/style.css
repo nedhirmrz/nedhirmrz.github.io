@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Site CV — Nedhir Merzoug
+   Thème : terminal / Matrix / Mr. Robot
+   Organisation :
+     1. Police & variables (couleurs à modifier ici)
+     2. Base
+     3. Mise en page commune
+     4. Menu
+     5. Accueil
+     6. Sections : panneaux, compétences, timeline, certifications, contact
+     7. Animations (actives seulement avec la classe .fx-on)
+     8. Écrans plus larges (mobile d'abord)
+   ========================================================================== */
+
+/* ---------- 1. Police & variables ---------- */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0a0e0a;              /* fond principal */
+  --bg-panel: rgba(8, 14, 9, 0.88); /* fond des panneaux (au-dessus de la pluie) */
+  --text: #cfe8cf;           /* texte courant : vert très pâle, bien lisible */
+  --text-dim: #6f9a72;       /* texte secondaire */
+  --accent: #00ff41;         /* vert néon Matrix */
+  --accent-soft: rgba(0, 255, 65, 0.14);
+  --red: #ff3b3b;            /* touche Mr. Robot, à utiliser avec parcimonie */
+  --border: rgba(0, 255, 65, 0.25);
+  --radius: 4px;
+  --font: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --header-h: 56px;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px); /* ancres non masquées par le menu */
+  -webkit-text-size-adjust: 100%;
+}
+html.fx-off { scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Fond statique quand les animations sont coupées */
+html.fx-off body {
+  background:
+    radial-gradient(ellipse at top, rgba(0, 255, 65, 0.06), transparent 60%),
+    var(--bg);
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+strong { color: #fff; font-weight: 700; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+.accent { color: var(--accent); }
+.dim { color: var(--text-dim); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 8px; top: -60px; z-index: 100;
+  background: var(--accent); color: var(--bg); padding: 8px 12px;
+}
+.skip-link:focus { top: 8px; }
+
+/* Pluie Matrix : fixe, derrière tout, discrète */
+#matrix {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  opacity: 0.25;             /* plus discrète sur mobile */
+  pointer-events: none;
+}
+html.fx-off #matrix { display: none; }
+
+/* ---------- 3. Mise en page commune ---------- */
+.container {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.section { padding: 64px 0; }
+
+.section__title {
+  font-size: 1.25rem;
+  margin: 0 0 24px;
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.45);
+  min-height: 1.7em; /* évite les sauts pendant l'effet machine à écrire */
+}
+
+.panel,
+.card,
+.badge,
+.commit {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.panel { padding: 22px 20px; }
+.panel p { margin: 0 0 1em; }
+.panel p:last-child { margin-bottom: 0; }
+
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.btn:hover {
+  text-decoration: none;
+  background: var(--accent-soft);
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.4);
+}
+.btn--primary { background: var(--accent); color: var(--bg); }
+.btn--primary:hover { background: #4dff7c; color: var(--bg); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+
+/* ---------- 4. Menu ---------- */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 50;
+  background: rgba(10, 14, 10, 0.92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+.nav {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__brand { color: var(--text); font-weight: 700; }
+.nav__brand:hover { text-decoration: none; }
+
+/* Burger (mobile) */
+.nav__toggle {
+  width: 44px; height: 44px;
+  background: none; border: 0; cursor: pointer;
+  display: grid; place-items: center;
+}
+.nav__burger,
+.nav__burger::before,
+.nav__burger::after {
+  display: block; width: 22px; height: 2px;
+  background: var(--accent);
+  transition: transform 0.2s, opacity 0.2s;
+  content: "";
+}
+.nav__burger { position: relative; }
+.nav__burger::before { position: absolute; top: -7px; }
+.nav__burger::after { position: absolute; top: 7px; }
+.nav__toggle[aria-expanded="true"] .nav__burger { background: transparent; }
+.nav__toggle[aria-expanded="true"] .nav__burger::before { transform: translateY(7px) rotate(45deg); }
+.nav__toggle[aria-expanded="true"] .nav__burger::after { transform: translateY(-7px) rotate(-45deg); }
+
+/* Menu déroulant (mobile) */
+.nav__menu {
+  list-style: none;
+  margin: 0;
+  padding: 8px 18px 16px;
+  position: absolute;
+  top: var(--header-h); left: 0; right: 0;
+  background: rgba(10, 14, 10, 0.97);
+  border-bottom: 1px solid var(--border);
+  display: none;
+}
+.nav__menu.is-open { display: block; }
+/* Sans JavaScript, le menu reste visible */
+html:not(.js) .nav__menu { display: block; position: static; border: 0; padding: 0; }
+html:not(.js) .nav__toggle { display: none; }
+
+.nav__menu a,
+.fx-toggle {
+  display: block;
+  padding: 10px 0;
+  color: var(--text);
+}
+.nav__menu a:hover,
+.nav__menu a.is-active { color: var(--accent); text-decoration: none; }
+
+.fx-toggle {
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--text-dim);
+}
+.fx-toggle:hover { color: var(--accent); }
+
+/* ---------- 5. Accueil ---------- */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + 32px) 0 48px;
+}
+
+.prompt { margin: 0 0 12px; color: var(--text-dim); }
+.prompt__user { color: var(--accent); }
+.prompt__path { color: #5fa8ff; }
+
+.hero__name {
+  font-size: clamp(2.1rem, 10vw, 4.4rem);
+  line-height: 1.1;
+  margin: 0 0 12px;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(0, 255, 65, 0.55);
+  letter-spacing: -0.02em;
+}
+
+.hero__title {
+  font-size: clamp(1.05rem, 4.2vw, 1.5rem);
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hero__pitch { max-width: 60ch; margin: 0 0 20px; }
+
+.hero__stack {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  color: var(--text-dim);
+  font-size: 0.92rem;
+}
+
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Halo sombre autour du texte de l'accueil : reste lisible au-dessus de la pluie */
+.hero .prompt,
+.hero__title,
+.hero__pitch,
+.hero__stack { text-shadow: 0 0 4px var(--bg), 0 0 12px var(--bg), 0 0 20px var(--bg); }
+
+/* Curseur clignotant */
+.cursor {
+  display: inline-block;
+  width: 0.6em; height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+}
+
+/* ---------- 6a. Compétences ---------- */
+.legend { margin: -12px 0 20px; font-size: 0.85rem; color: var(--text-dim); }
+
+.skills { display: grid; gap: 16px; }
+
+.card { padding: 18px; }
+.card__title { margin: 0 0 12px; font-size: 1rem; color: #fff; }
+
+.tags {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.tag {
+  font-size: 0.82rem;
+  padding: 3px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.tag::before { content: "● "; color: var(--accent); }
+.tag--learn {
+  border-style: dashed;
+  border-color: var(--text-dim);
+  background: transparent;
+  color: var(--text-dim);
+}
+.tag--learn::before { content: "○ "; color: var(--text-dim); }
+
+/* ---------- 6b. Timeline (git log) ---------- */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 22px;
+  position: relative;
+}
+/* Ligne verticale néon */
+.timeline::before {
+  content: "";
+  position: absolute; left: 5px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: linear-gradient(var(--accent), rgba(0, 255, 65, 0.15));
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+}
+
+.commit {
+  position: relative;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+/* Point sur la ligne */
+.commit::before {
+  content: "";
+  position: absolute; left: -22px; top: 24px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+.commit:first-child::before { background: var(--accent); }
+
+.commit__meta { margin: 0 0 6px; font-size: 0.82rem; }
+.commit__hash { color: #e5c07b; }
+.commit__head { color: var(--red); font-weight: 700; }
+.commit__role { margin: 0; font-size: 1.05rem; color: #fff; }
+.commit__company { margin: 2px 0 0; color: var(--accent); }
+.commit__date { margin: 0 0 10px; font-size: 0.85rem; color: var(--text-dim); }
+.commit__tasks { margin: 0; padding-left: 18px; }
+.commit__tasks li { margin-bottom: 4px; }
+.commit__tasks li::marker { content: "+ "; color: var(--accent); }
+
+/* ---------- 6c. Certifications ---------- */
+.certs { display: grid; gap: 16px; }
+
+.badge { padding: 18px; }
+.badge__code {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-dim);
+}
+.badge__title { margin: 0 0 4px; font-size: 1rem; color: #fff; }
+.badge__org { margin: 0; color: var(--text-dim); font-size: 0.88rem; }
+
+/* Certification Microsoft mise en avant */
+.badge--cert { border-color: var(--accent); box-shadow: 0 0 14px rgba(0, 255, 65, 0.18); }
+.badge--cert .badge__code { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.badge--pending { border-style: dashed; }
+
+/* ---------- 6d. Contact ---------- */
+.contact__intro { margin-bottom: 18px !important; }
+
+.form__row { margin-bottom: 16px; }
+.form label { display: block; margin-bottom: 4px; font-weight: 700; }
+
+.form input,
+.form textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px; /* 16px minimum : évite le zoom automatique sur iPhone */
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  caret-color: var(--accent);
+}
+.form textarea { resize: vertical; min-height: 120px; }
+.form input:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 12px rgba(0, 255, 65, 0.3);
+}
+
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.form__status { margin: 14px 0 0 !important; min-height: 1.7em; }
+.form__status.is-ok { color: var(--accent); }
+.form__status.is-error { color: var(--red); }
+
+.contact__alt { margin-top: 18px !important; color: var(--text-dim); }
+
+/* ---------- Pied de page ---------- */
+.footer {
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  background: rgba(10, 14, 10, 0.9);
+}
+.footer p { margin: 0; }
+
+/* ---------- Page 404 ---------- */
+.notfound {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.notfound h1 { font-size: clamp(3rem, 18vw, 7rem); margin: 0; color: var(--red); line-height: 1; }
+
+/* ==========================================================================
+   7. Animations — uniquement avec .fx-on (respecte prefers-reduced-motion
+      et le bouton [fx]). Sans elles, tout le contenu reste visible.
+   ========================================================================== */
+
+/* Curseur qui clignote */
+.fx-on .cursor { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Apparition au scroll */
+.fx-on .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fx-on .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Glitch léger sur le nom : une fois au chargement, puis au survol */
+.glitch { position: relative; }
+.fx-on .glitch::before,
+.fx-on .glitch::after {
+  content: attr(data-text);
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.fx-on .glitch::before { color: var(--red); }
+.fx-on .glitch::after { color: #00e5ff; }
+.fx-on .glitch::before,
+.fx-on .glitch::after { animation: glitch 0.9s steps(2) 0.9s 1 both; }
+.fx-on .glitch:hover::before,
+.fx-on .glitch:hover::after { animation: glitch 0.6s steps(2) infinite; }
+
+@keyframes glitch {
+  0%   { opacity: 0.8; transform: translate(-3px, 1px); clip-path: inset(10% 0 60% 0); }
+  20%  { opacity: 0.8; transform: translate(3px, -1px); clip-path: inset(70% 0 5% 0); }
+  40%  { opacity: 0.8; transform: translate(-2px, 0);   clip-path: inset(40% 0 35% 0); }
+  60%  { opacity: 0.8; transform: translate(2px, 1px);  clip-path: inset(5% 0 80% 0); }
+  80%  { opacity: 0.8; transform: translate(-1px, -1px); clip-path: inset(55% 0 20% 0); }
+  100% { opacity: 0; transform: none; clip-path: inset(0 0 100% 0); }
+}
+
+/* Sécurité supplémentaire : si le système demande moins d'animations et
+   que le visiteur n'a rien forcé, on coupe aussi les transitions CSS. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.fx-on) *,
+  html:not(.fx-on) *::before,
+  html:not(.fx-on) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   8. Écrans plus larges
+   ========================================================================== */
+@media (min-width: 640px) {
+  body { font-size: 16px; }
+  #matrix { opacity: 0.35; }
+  .skills { grid-template-columns: repeat(2, 1fr); }
+  .certs { grid-template-columns: repeat(2, 1fr); }
+  .panel { padding: 28px; }
+  .section__title { font-size: 1.5rem; }
+}
+
+@media (min-width: 900px) {
+  .nav__toggle { display: none; }
+  .nav__menu {
+    display: flex !important;
+    gap: 22px;
+    position: static;
+    padding: 0;
+    background: none;
+    border: 0;
+    align-items: center;
+  }
+  .nav__menu a,
+  .fx-toggle { padding: 4px 0; font-size: 0.9rem; }
+  .skills { grid-template-columns: repeat(3, 1fr); }
+  .section { padding: 88px 0; }
+  .timeline { padding-left: 34px; }
+  .commit::before { left: -32px; }
+  .timeline::before { left: 7px; }
+}
