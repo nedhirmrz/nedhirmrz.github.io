@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ============================================================
+       SEO : titre, description, URL canonique
+       ============================================================ -->
+  <title>Nedhir Merzoug — Administrateur Microsoft 365 & Support IT</title>
+  <meta name="description" content="CV en ligne de Nedhir Merzoug : administrateur Microsoft 365 (Entra ID, Intune, Exchange Online) et support IT à Paris, en évolution vers ingénieur systèmes & réseaux puis DevOps / Kubernetes.">
+  <meta name="author" content="Nedhir Merzoug">
+  <link rel="canonical" href="https://nedhirmrz.github.io/">
+  <meta name="theme-color" content="#0a0e0a">
+
+  <!-- ============================================================
+       Open Graph : aperçu lors du partage sur LinkedIn
+       (LinkedIn exige une URL d'image ABSOLUE)
+       ============================================================ -->
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://nedhirmrz.github.io/">
+  <meta property="og:title" content="Nedhir Merzoug — Administrateur Microsoft 365 & Support IT">
+  <meta property="og:description" content="Microsoft 365 · Entra ID · Intune · Exchange Online. En route vers Systèmes & Réseaux, puis DevOps / Kubernetes.">
+  <meta property="og:image" content="https://nedhirmrz.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nedhir Merzoug — terminal : whoami">
+  <meta property="profile:first_name" content="Nedhir">
+  <meta property="profile:last_name" content="Merzoug">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Police chargée en priorité (hébergée localement, aucun appel externe) -->
+  <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Active ou non les animations AVANT l'affichage (évite un flash).
+       Règle : choix du visiteur (bouton fx) > réglage système prefers-reduced-motion. -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('fx'); } catch (e) {}
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var on = saved ? saved === 'on' : !reduce;
+      document.documentElement.classList.add('js', on ? 'fx-on' : 'fx-off');
+    })();
+  </script>
+
+  <!-- Données structurées (aide Google à comprendre qu'il s'agit d'un profil) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nedhir Merzoug",
+    "alternateName": "Nadiroo",
+    "jobTitle": "Administrateur Microsoft 365 & Support IT",
+    "address": { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" },
+    "url": "https://nedhirmrz.github.io/",
+    "sameAs": ["https://www.linkedin.com/in/nedhir01"]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Lien d'évitement pour la navigation au clavier -->
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- Pluie Matrix (décorative, ignorée par les lecteurs d'écran) -->
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <!-- ============================================================
+       MENU
+       ============================================================ -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="nav__brand" href="#top">nadiroo<span class="accent">@</span>paris<span class="dim">:~$</span></a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Ouvrir le menu</span>
+        <span class="nav__burger" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#about">~/about</a></li>
+        <li><a href="#skills">~/skills</a></li>
+        <li><a href="#xp">~/xp</a></li>
+        <li><a href="#certs">~/certs</a></li>
+        <li><a href="#contact">~/contact</a></li>
+        <li>
+          <!-- Bouton pour couper / remettre les animations -->
+          <button class="fx-toggle" type="button" aria-pressed="true" title="Activer / désactiver les animations">
+            [fx: <span class="fx-toggle__state">on</span>]
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         1. ACCUEIL (hero)
+         ============================================================ -->
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <p class="prompt"><span class="prompt__user">nadiroo@paris</span>:<span class="prompt__path">~</span>$ <span class="js-type" data-delay="300">whoami</span><span class="cursor" aria-hidden="true"></span></p>
+
+        <h1 class="hero__name glitch" data-text="Nedhir Merzoug">Nedhir Merzoug</h1>
+
+        <p class="hero__title">Administrateur Microsoft 365 <span class="accent">&amp;</span> Support IT</p>
+
+        <p class="hero__pitch">
+          J'administre et je sécurise des environnements Microsoft 365 hybrides au quotidien,
+          au service d'utilisateurs exigeants. Prochaine étape&nbsp;: l'infrastructure, le réseau
+          et l'automatisation.
+        </p>
+
+        <ul class="hero__stack" aria-label="Domaines">
+          <li><span class="accent">&gt;</span> Entra ID · Intune · Exchange Online · Defender</li>
+          <li><span class="accent">&gt;</span> next: Systèmes &amp; Réseaux <span class="dim">→</span> DevOps / Kubernetes</li>
+        </ul>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="https://www.linkedin.com/in/nedhir01" target="_blank" rel="noopener">[ LinkedIn ]</a>
+          <a class="btn" href="#contact">[ ./contact ]</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. À PROPOS
+         ============================================================ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section__title" id="about-title"><span class="dim">$</span> <span class="js-type">cat about.md</span></h2>
+
+        <div class="panel reveal">
+          <p>
+            Je m'appelle <strong>Nedhir Merzoug</strong> (alias <span class="accent">Nadiroo</span>).
+            Depuis environ <strong>3 ans</strong>, j'assure le support informatique et l'administration
+            de systèmes sur des environnements hybrides&nbsp;: Microsoft 365 (Entra ID, Exchange Online,
+            Intune), Windows Server et Linux. Aujourd'hui, j'accompagne des utilisateurs VIP chez
+            IT Systèmes, là où la réactivité et la rigueur ne sont pas négociables.
+          </p>
+          <p>
+            Mon parcours n'est pas linéaire, et c'est une force&nbsp;: une licence scientifique m'a appris
+            la méthode et la démarche de diagnostic, puis huit années de web design en indépendant
+            m'ont donné le sens du client, du détail et une vraie aisance avec le web (DNS, hébergement,
+            HTML/CSS). En 2024, j'ai fait de ma passion pour l'informatique mon métier.
+          </p>
+          <p>
+            Mon objectif&nbsp;: évoluer vers un poste d'<strong>ingénieur systèmes &amp; réseaux</strong>,
+            puis vers le <strong>DevOps</strong> et l'orchestration de conteneurs avec
+            <strong>Kubernetes</strong>. J'avance pas à pas, en labo, en certification et sur le terrain.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. COMPÉTENCES
+         Légende : class="tag"           = pratiqué en production (●)
+                   class="tag tag--learn" = en apprentissage (○)
+         ============================================================ -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section__title" id="skills-title"><span class="dim">$</span> <span class="js-type">ls ~/skills/</span></h2>
+
+        <p class="legend"><span class="accent">●</span> en production &nbsp;&nbsp; <span class="dim">○</span> en apprentissage</p>
+
+        <div class="skills">
+          <article class="card reveal">
+            <h3 class="card__title"><span class="dim">~/skills/</span>microsoft-365</h3>
+            <ul class="tags">
+              <li class="tag">Entra ID</li>
+              <li class="tag">Exchange Online</li>
+              <li class="tag">Intune</li>
+              <li class="tag">Teams</li>
+              <li class="tag">SharePoint / OneDrive</li>
+              <li class="tag">Licences &amp; comptes</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3 class="card__title"><span class="dim">~/skills/</span>securite</h3>
+            <ul class="tags">
+              <li class="tag">Microsoft Defender</li>
+              <li class="tag">Microsoft Purview</li>
+              <li class="tag">MFA &amp; accès conditionnel</li>
+              <li class="tag">Conformité des appareils</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3 class="card__title"><span class="dim">~/skills/</span>systemes</h3>
+            <ul class="tags">
+              <li class="tag">Windows 10 / 11</li>
+              <li class="tag">Windows Server</li>
+              <li class="tag">Active Directory</li>
+              <li class="tag">GPO</li>
+              <li class="tag">DNS / DHCP</li>
+              <li class="tag">Linux</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3 class="card__title"><span class="dim">~/skills/</span>reseau</h3>
+            <ul class="tags">
+              <li class="tag">TCP/IP</li>
+              <li class="tag">Wi-Fi</li>
+              <li class="tag">VPN</li>
+              <li class="tag tag--learn">VLAN &amp; routage</li>
+              <li class="tag tag--learn">Pare-feu</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3 class="card__title"><span class="dim">~/skills/</span>automatisation</h3>
+            <ul class="tags">
+              <li class="tag">PowerShell</li>
+              <li class="tag tag--learn">Bash</li>
+              <li class="tag tag--learn">Git</li>
+              <li class="tag tag--learn">Docker</li>
+              <li class="tag tag--learn">Kubernetes</li>
+              <li class="tag tag--learn">CI/CD</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3 class="card__title"><span class="dim">~/skills/</span>support-&amp;-soft-skills</h3>
+            <ul class="tags">
+              <li class="tag">Support VIP</li>
+              <li class="tag">Ticketing / ITSM</li>
+              <li class="tag">Diagnostic N1 / N2</li>
+              <li class="tag">Documentation</li>
+              <li class="tag">HTML / CSS</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. EXPÉRIENCES (timeline façon "git log")
+         Pour ajouter un poste : copier un bloc <li class="commit"> et le
+         placer EN HAUT de la liste (le plus récent en premier).
+         ============================================================ -->
+    <section class="section" id="xp" aria-labelledby="xp-title">
+      <div class="container">
+        <h2 class="section__title" id="xp-title"><span class="dim">$</span> <span class="js-type">git log --career</span></h2>
+
+        <ol class="timeline">
+          <!-- Poste actuel -->
+          <li class="commit reveal">
+            <p class="commit__meta"><span class="commit__hash">commit 7f3a9c2</span> <span class="commit__head">(HEAD -&gt; main)</span></p>
+            <h3 class="commit__role">Technicien support proximité VIP</h3>
+            <p class="commit__company">IT Systèmes <span class="dim">·</span> Grand Paris</p>
+            <p class="commit__date">sept. 2024 — aujourd'hui</p>
+            <ul class="commit__tasks">
+              <li>Support de proximité prioritaire pour des dirigeants et utilisateurs VIP (postes, mobiles, visioconférence).</li>
+              <li>Administration Microsoft 365&nbsp;: comptes et licences Entra ID, boîtes Exchange Online, accès Teams et SharePoint.</li>
+              <li>Gestion du parc avec Intune&nbsp;: enrôlement, conformité, déploiement d'applications.</li>
+              <li>Sécurité&nbsp;: suivi des alertes Microsoft Defender, application des règles Purview.</li>
+            </ul>
+          </li>
+
+          <li class="commit reveal">
+            <p class="commit__meta"><span class="commit__hash">commit 4b81e06</span></p>
+            <h3 class="commit__role">Technicien assistance informatique</h3>
+            <p class="commit__company">Consort Group <span class="dim">·</span> Puteaux</p>
+            <p class="commit__date">2024</p>
+            <ul class="commit__tasks">
+              <li>Support utilisateurs N1 / N2 via un outil de ticketing, dans le respect des SLA.</li>
+              <li>Gestion des comptes et des droits Active Directory.</li>
+              <li>Préparation et déploiement de postes Windows.</li>
+              <li>Rédaction de procédures pour la base de connaissances.</li>
+            </ul>
+          </li>
+
+          <li class="commit reveal">
+            <p class="commit__meta"><span class="commit__hash">commit 1c5d2fa</span></p>
+            <h3 class="commit__role">Designer Web indépendant</h3>
+            <p class="commit__company">Freelance <span class="dim">·</span> Paris</p>
+            <p class="commit__date">avr. 2015 — févr. 2023</p>
+            <ul class="commit__tasks">
+              <li>Conception de sites responsive pour des TPE et indépendants (HTML, CSS, JavaScript).</li>
+              <li>Gestion de projet de bout en bout&nbsp;: recueil du besoin, maquettes, mise en ligne.</li>
+              <li>Hébergement, noms de domaine, DNS et messageries professionnelles des clients.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. CERTIFICATIONS & FORMATIONS
+         ============================================================ -->
+    <section class="section" id="certs" aria-labelledby="certs-title">
+      <div class="container">
+        <h2 class="section__title" id="certs-title"><span class="dim">$</span> <span class="js-type">ls ~/certs/ ~/formation/</span></h2>
+
+        <div class="certs">
+          <article class="badge badge--cert reveal">
+            <p class="badge__code">MS-900</p>
+            <h3 class="badge__title">Microsoft 365 Certified: Fundamentals</h3>
+            <p class="badge__org">Microsoft</p>
+          </article>
+
+          <article class="badge reveal">
+            <p class="badge__code">2024</p>
+            <h3 class="badge__title">Technicien support informatique</h3>
+            <p class="badge__org">CampusAJC</p>
+          </article>
+
+          <article class="badge reveal">
+            <p class="badge__code">FCC</p>
+            <h3 class="badge__title">Responsive Web Design</h3>
+            <p class="badge__org">freeCodeCamp</p>
+          </article>
+
+          <article class="badge reveal">
+            <p class="badge__code">2009–2013</p>
+            <h3 class="badge__title">Licence Sciences et Technologies</h3>
+            <p class="badge__org">Université Paris Descartes</p>
+          </article>
+
+          <!-- Modèle pour une certification en préparation : décommenter et adapter
+          <article class="badge badge--pending reveal">
+            <p class="badge__code">AZ-104</p>
+            <h3 class="badge__title">Azure Administrator Associate</h3>
+            <p class="badge__org">en préparation…</p>
+          </article>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. CONTACT
+         Remplacer VOTRE_ID_FORMSPREE par l'identifiant fourni par
+         Formspree (ex. : https://formspree.io/f/xyzabcde)
+         ============================================================ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section__title" id="contact-title"><span class="dim">$</span> <span class="js-type">./contact.sh</span></h2>
+
+        <div class="panel reveal">
+          <p class="contact__intro">Une opportunité, une question, un projet&nbsp;? Laissez-moi un message, je réponds rapidement.</p>
+
+          <form class="form" id="contact-form" action="https://formspree.io/f/VOTRE_ID_FORMSPREE" method="POST">
+            <div class="form__row">
+              <label for="f-name"><span class="accent">&gt;</span> nom:</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+            </div>
+            <div class="form__row">
+              <label for="f-email"><span class="accent">&gt;</span> email:</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150">
+            </div>
+            <div class="form__row">
+              <label for="f-message"><span class="accent">&gt;</span> message:</label>
+              <textarea id="f-message" name="message" rows="5" required maxlength="3000"></textarea>
+            </div>
+
+            <!-- Piège anti-spam : champ invisible que seuls les robots remplissent -->
+            <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="_subject" value="Nouveau message depuis le site CV">
+
+            <button class="btn btn--primary" type="submit">[ envoyer ]</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="contact__alt">ou sur <a href="https://www.linkedin.com/in/nedhir01" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><span class="dim">$</span> echo "© <span id="year">2026</span> Nedhir Merzoug · fait main en HTML/CSS/JS · hébergé sur GitHub Pages"</p>
+    </div>
+  </footer>
+
+  <!-- Scripts : "defer" = exécutés après le chargement du HTML, sans le bloquer -->
+  <script src="js/matrix.js" defer></script>
+  <script src="js/typewriter.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

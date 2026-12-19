@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Page introuvable · Nedhir Merzoug</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0e0a">
+  <!-- Chemins absolus : la page 404 peut s'afficher depuis n'importe quelle URL -->
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="notfound">
+    <div class="container">
+      <p class="prompt"><span class="prompt__user">nadiroo@paris</span>:<span class="prompt__path">~</span>$ cd <span id="path">/page</span></p>
+      <h1>404</h1>
+      <p>bash: cd: <span class="accent">fichier ou dossier introuvable</span></p>
+      <p class="dim">La page demandée n'existe pas (ou plus).</p>
+      <p><a class="btn btn--primary" href="/">[ cd ~ ]</a></p>
+    </div>
+  </main>
+  <script>
+    // Affiche le chemin demandé dans la fausse commande
+    document.getElementById('path').textContent = location.pathname;
+  </script>
+</body>
+</html>
