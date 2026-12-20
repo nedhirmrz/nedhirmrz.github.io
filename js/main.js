@@ -157,7 +157,8 @@
   if (year) year.textContent = new Date().getFullYear();
 
   /* ---------- Démarrage ---------- */
+  // Pendant l'intro de première visite, boot.js démarre le thème après le choix
   var mod = themeModule();
-  if (mod && mod.init) mod.init();
+  if (mod && mod.init && !root.classList.contains('os-intro')) mod.init();
   applyFx(fxOn(), false);
 })();

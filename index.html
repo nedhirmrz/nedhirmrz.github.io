@@ -46,7 +46,7 @@
        ============================================================ -->
   <script>
     (function () {
-      var THEMES = ['matrix'];
+      var THEMES = ['matrix'];   // thèmes disponibles (le premier = défaut)
       var root = document.documentElement;
       var store = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
@@ -62,6 +62,14 @@
 
       root.setAttribute('data-theme', theme);
       root.classList.add('js', on ? 'fx-on' : 'fx-off');
+
+      // Première visite : on masque la page le temps que l'écran de choix
+      // d'OS (js/boot.js) s'affiche ; filet de sécurité si le script échoue.
+      var first = THEMES.indexOf(param) === -1 && THEMES.indexOf(saved) === -1;
+      if (first) {
+        root.classList.add('os-intro');
+        setTimeout(function () { if (!window.SiteOS) root.classList.remove('os-intro'); }, 4000);
+      }
       window.SITE_THEMES = THEMES;
 
       // Écrites pendant l'analyse de la page : la feuille bloque l'affichage
@@ -116,6 +124,12 @@
         <li><a href="#xp"><span class="t-cmd">~/xp</span><span class="t-label">Expériences</span></a></li>
         <li><a href="#certs"><span class="t-cmd">~/certs</span><span class="t-label">Certifications</span></a></li>
         <li><a href="#contact"><span class="t-cmd">~/contact</span><span class="t-label">Contact</span></a></li>
+        <li>
+          <!-- Ouvre l'écran de choix d'OS (js/boot.js) -->
+          <button class="os-toggle" type="button" aria-haspopup="dialog" title="Changer de système (thème du site)">
+            <span class="t-cmd">[os: </span><span class="t-label">Système : </span><span class="os-toggle__name">Matrix</span><span class="t-cmd"> ▾]</span>
+          </button>
+        </li>
         <li>
           <!-- Bouton pour couper / remettre les animations -->
           <button class="fx-toggle" type="button" aria-pressed="true" title="Activer / désactiver les animations">
@@ -430,5 +444,6 @@
   <!-- Script commun ("defer" = exécuté après le chargement du HTML, sans le bloquer).
        Le script du thème actif est ajouté dans <head> par le chargeur de thème. -->
   <script src="js/main.js" defer></script>
+  <script src="js/boot.js" defer></script>
 </body>
 </html>
