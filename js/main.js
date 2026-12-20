@@ -119,12 +119,6 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
-      // Identifiant Formspree pas encore renseigné dans index.html
-      if (form.action.indexOf('VOTRE_ID_FORMSPREE') !== -1) {
-        setStatus('> erreur : formulaire pas encore configuré. Contactez-moi via LinkedIn.', 'error');
-        return;
-      }
-
       submit.disabled = true;
       setStatus('> envoi en cours…');
 
@@ -134,12 +128,23 @@
         headers: { Accept: 'application/json' }
       })
         .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          form.reset();
-          setStatus('✔ message transmis. Merci, je reviens vers vous rapidement.', 'ok');
+          if (res.ok) {
+            form.reset();
+            setStatus('✔ message transmis. Merci, je reviens vers vous rapidement.', 'ok');
+            return;
+          }
+          // Formspree renvoie le détail des erreurs en JSON : { errors: [{ message }] }
+          return res.json().then(function (data) {
+            var detail = data && data.errors
+              ? data.errors.map(function (err) { return err.message; }).join(', ')
+              : 'HTTP ' + res.status;
+            throw new Error(detail);
+          }, function () {
+            throw new Error('HTTP ' + res.status);
+          });
         })
-        .catch(function () {
-          setStatus('✘ échec de l\'envoi. Réessayez ou écrivez-moi sur LinkedIn.', 'error');
+        .catch(function (err) {
+          setStatus('✘ échec de l\'envoi (' + err.message + '). Réessayez ou écrivez-moi sur LinkedIn.', 'error');
         })
         .then(function () { submit.disabled = false; });
     });
