@@ -1,0 +1,7 @@
+# Autorise tous les moteurs de recherche à explorer le site
+User-agent: *
+Allow: /
+# Maquette de travail : inutile dans les résultats de recherche
+Disallow: /docs/
+
+Sitemap: https://nedhirmrz.github.io/sitemap.xml

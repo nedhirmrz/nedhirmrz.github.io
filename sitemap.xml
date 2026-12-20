@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plan du site pour les moteurs de recherche : une seule page.
+     Mettre à jour <lastmod> après une grosse modification du contenu. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://nedhirmrz.github.io/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+</urlset>
