@@ -1,0 +1,37 @@
+/* ==========================================================================
+   base.css — règles communes à TOUS les thèmes
+   (reset, accessibilité, anti-spam). Chaque thème est dans css/themes/.
+   Les thèmes définissent au minimum les variables --accent et --bg,
+   utilisées ici par le lien d'évitement.
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+/* Texte réservé aux lecteurs d'écran */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Lien d'évitement : visible seulement au clavier */
+.skip-link {
+  position: absolute; left: 8px; top: -60px; z-index: 100;
+  background: var(--accent); color: var(--bg); padding: 8px 12px;
+}
+.skip-link:focus { top: 8px; }
+
+/* Piège anti-spam du formulaire : invisible pour les humains */
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* Si le système demande moins d'animations et que le visiteur n'a rien
+   forcé avec le bouton [fx], on coupe toutes les animations CSS. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.fx-on) *,
+  html:not(.fx-on) *::before,
+  html:not(.fx-on) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

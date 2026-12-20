@@ -12,6 +12,12 @@
   var root = document.documentElement;
   var fxOn = function () { return root.classList.contains('fx-on'); };
 
+  // Module JS du thème actif (défini dans js/themes/<thème>.js), s'il existe
+  function themeModule() {
+    var mods = window.ThemeModules || {};
+    return mods[root.getAttribute('data-theme')] || null;
+  }
+
   /* ---------- 1. Animations on / off ---------- */
   var fxButton = document.querySelector('.fx-toggle');
   var fxState = document.querySelector('.fx-toggle__state');
@@ -27,13 +33,9 @@
       try { localStorage.setItem('fx', on ? 'on' : 'off'); } catch (e) {}
     }
 
-    if (on) {
-      if (window.MatrixRain) window.MatrixRain.start();
-    } else {
-      if (window.MatrixRain) window.MatrixRain.stop();
-      if (window.Typewriter) window.Typewriter.finishAll();
-      revealAll();
-    }
+    var mod = themeModule();
+    if (mod && mod.fx) mod.fx(on);
+    if (!on) revealAll();
   }
 
   if (fxButton) {
@@ -57,7 +59,7 @@
     });
     // Ferme le menu après un clic sur un lien
     menu.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') closeMenu();
+      if (e.target.closest('a')) closeMenu();
     });
     // Touche Échap
     document.addEventListener('keydown', function (e) {
@@ -155,6 +157,7 @@
   if (year) year.textContent = new Date().getFullYear();
 
   /* ---------- Démarrage ---------- */
-  if (window.Typewriter) window.Typewriter.init();
+  var mod = themeModule();
+  if (mod && mod.init) mod.init();
   applyFx(fxOn(), false);
 })();
