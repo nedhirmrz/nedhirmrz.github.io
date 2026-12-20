@@ -42,12 +42,18 @@ Chaque nouveau commit sur `main` republie automatiquement le site.
 
 ## Formulaire de contact (Formspree)
 
+Le formulaire est branché sur `https://formspree.io/f/xrpkyzbv`. Pour changer de formulaire,
+remplace cette URL dans l'attribut `action` du `<form id="contact-form">` de `index.html`.
+
+Mise en place d'origine :
+
+
 1. Crée un compte gratuit sur https://formspree.io (offre gratuite : 50 messages par mois).
 2. Clique sur **+ New Form**, donne-lui un nom (par exemple « CV site »), et choisis l'adresse email
    qui recevra les messages.
 3. Formspree affiche l'URL du formulaire, de la forme `https://formspree.io/f/xyzabcde`.
    L'identifiant est la partie après `/f/`.
-4. Dans `index.html`, cherche `VOTRE_ID_FORMSPREE` et remplace-le par ton identifiant :
+4. Dans `index.html`, mets ton identifiant dans l'attribut `action` du formulaire :
    ```html
    <form ... action="https://formspree.io/f/xyzabcde" method="POST">
    ```
