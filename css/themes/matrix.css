@@ -308,6 +308,7 @@ html:not(.js) .nav__toggle { display: none; }
 .term-window__bar span { margin-left: 6px; }
 
 .term-window__img { position: relative; line-height: 0; }
+.hero__avatar { display: none; } /* photo couleur : réservée aux autres thèmes */
 .term-window__img img { display: block; width: 100%; height: auto; }
 
 /* Balayage lumineux qui descend lentement sur le portrait (animations actives seulement) */

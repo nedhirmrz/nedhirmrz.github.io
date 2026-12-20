@@ -46,7 +46,7 @@
        ============================================================ -->
   <script>
     (function () {
-      var THEMES = ['matrix'];   // thèmes disponibles (le premier = défaut)
+      var THEMES = ['matrix', 'win11'];   // thèmes disponibles (le premier = défaut)
       var root = document.documentElement;
       var store = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
@@ -133,7 +133,7 @@
         <li>
           <!-- Bouton pour couper / remettre les animations -->
           <button class="fx-toggle" type="button" aria-pressed="true" title="Activer / désactiver les animations">
-            <span class="t-cmd">[fx: </span><span class="t-label">Animations : </span><span class="fx-toggle__state">on</span><span class="t-cmd">]</span>
+            <span class="t-cmd">[fx: </span><span class="t-label">Animations<span class="t-sep"> :</span> </span><span class="fx-toggle__state">on</span><span class="t-cmd">]</span>
           </button>
         </li>
       </ul>
@@ -147,8 +147,10 @@
          ============================================================ -->
     <section class="hero" id="top">
       <div class="container hero__inner">
-        <!-- Portrait façon Matrix, dans une fenêtre de terminal.
-             Pour le changer : remplacer assets/portrait-neo.jpg (image carrée). -->
+        <!-- Portraits : chaque thème affiche l'un ou l'autre.
+             - assets/portrait-neo.jpg : version Matrix (fenêtre de terminal)
+             - assets/avatar.jpg       : photo couleur (Windows 11, Linux, XP),
+               chargée en différé, donc jamais téléchargée dans le thème Matrix -->
         <figure class="hero__photo">
           <div class="term-window">
             <div class="term-window__bar" aria-hidden="true">
@@ -159,6 +161,8 @@
                    alt="Portrait de Nedhir Merzoug façon Matrix, en caractères verts, avec des lunettes de soleil à la Neo">
             </div>
           </div>
+          <img class="hero__avatar" src="assets/avatar.jpg" width="192" height="192" loading="lazy"
+               alt="Photo de Nedhir Merzoug, souriant, avec des lunettes de soleil">
         </figure>
 
         <div class="hero__text">
