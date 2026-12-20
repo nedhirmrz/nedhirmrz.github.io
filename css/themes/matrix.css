@@ -1,7 +1,9 @@
 /* ==========================================================================
-   Site CV — Nedhir Merzoug
-   Thème : terminal / Matrix / Mr. Robot
+   Thème MATRIX — terminal / Matrix / Mr. Robot (thème par défaut)
+   Chargé seulement quand ce thème est actif (et sans JavaScript).
+   Les règles communes à tous les thèmes sont dans css/base.css.
    Organisation :
+     0. Libellés propres au thème
      1. Police & variables (couleurs à modifier ici)
      2. Base
      3. Mise en page commune
@@ -12,17 +14,23 @@
      8. Écrans plus larges (mobile d'abord)
    ========================================================================== */
 
+/* ---------- 0. Libellés propres au thème ----------
+   Le HTML contient deux versions de certains libellés :
+   .t-cmd   = version "terminal" (ex. "$ cat about.md") -> affichée ici
+   .t-label = version neutre (ex. "À propos")          -> masquée ici */
+.t-label { display: none; }
+
 /* ---------- 1. Police & variables ---------- */
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("../assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+  src: url("../../assets/fonts/jetbrains-mono-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("../assets/fonts/jetbrains-mono-700.woff2") format("woff2");
+  src: url("../../assets/fonts/jetbrains-mono-700.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -43,10 +51,6 @@
 }
 
 /* ---------- 2. Base ---------- */
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px); /* ancres non masquées par le menu */
@@ -84,17 +88,6 @@ strong { color: #fff; font-weight: 700; }
 
 .accent { color: var(--accent); }
 .dim { color: var(--text-dim); }
-
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-}
-
-.skip-link {
-  position: absolute; left: 8px; top: -60px; z-index: 100;
-  background: var(--accent); color: var(--bg); padding: 8px 12px;
-}
-.skip-link:focus { top: 8px; }
 
 /* Pluie Matrix : fixe, derrière tout, discrète */
 #matrix {
@@ -215,7 +208,8 @@ html:not(.js) .nav__menu { display: block; position: static; border: 0; padding:
 html:not(.js) .nav__toggle { display: none; }
 
 .nav__menu a,
-.fx-toggle {
+.fx-toggle,
+.os-toggle {
   display: block;
   padding: 10px 0;
   color: var(--text);
@@ -223,14 +217,16 @@ html:not(.js) .nav__toggle { display: none; }
 .nav__menu a:hover,
 .nav__menu a.is-active { color: var(--accent); text-decoration: none; }
 
-.fx-toggle {
+.fx-toggle,
+.os-toggle {
   font: inherit;
   background: none;
   border: 0;
   cursor: pointer;
   color: var(--text-dim);
 }
-.fx-toggle:hover { color: var(--accent); }
+.fx-toggle:hover,
+.os-toggle:hover { color: var(--accent); }
 
 /* ---------- 5. Accueil ---------- */
 .hero {
@@ -312,6 +308,7 @@ html:not(.js) .nav__toggle { display: none; }
 .term-window__bar span { margin-left: 6px; }
 
 .term-window__img { position: relative; line-height: 0; }
+.hero__avatar { display: none; } /* photo couleur : réservée aux autres thèmes */
 .term-window__img img { display: block; width: 100%; height: auto; }
 
 /* Balayage lumineux qui descend lentement sur le portrait (animations actives seulement) */
@@ -461,8 +458,6 @@ html:not(.js) .nav__toggle { display: none; }
   box-shadow: 0 0 0 1px var(--accent), 0 0 12px rgba(0, 255, 65, 0.3);
 }
 
-.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-
 .form__status { margin: 14px 0 0 !important; min-height: 1.7em; }
 .form__status.is-ok { color: var(--accent); }
 .form__status.is-error { color: var(--red); }
@@ -529,17 +524,6 @@ html:not(.js) .nav__toggle { display: none; }
   100% { opacity: 0; transform: none; clip-path: inset(0 0 100% 0); }
 }
 
-/* Sécurité supplémentaire : si le système demande moins d'animations et
-   que le visiteur n'a rien forcé, on coupe aussi les transitions CSS. */
-@media (prefers-reduced-motion: reduce) {
-  html:not(.fx-on) *,
-  html:not(.fx-on) *::before,
-  html:not(.fx-on) *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
 /* ==========================================================================
    8. Écrans plus larges
    ========================================================================== */
@@ -564,7 +548,8 @@ html:not(.js) .nav__toggle { display: none; }
     align-items: center;
   }
   .nav__menu a,
-  .fx-toggle { padding: 4px 0; font-size: 0.9rem; }
+  .fx-toggle,
+  .os-toggle { padding: 4px 0; font-size: 0.9rem; }
   .skills { grid-template-columns: repeat(3, 1fr); }
   .section { padding: 88px 0; }
   /* Accueil sur deux colonnes : texte à gauche, portrait à droite */

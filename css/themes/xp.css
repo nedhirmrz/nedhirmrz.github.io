@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Thème WINDOWS XP — clin d'œil au style « Luna » des années 2000
+   Tout est recréé en CSS : aucun logo, fond d'écran, icône ni police
+   propriétaire copiés. Le paysage (ciel + collines) est un dessin original
+   en dégradés. Police : Tahoma / Verdana si l'ordinateur les a, sinon
+   la police sans-serif du système.
+   Organisation :
+     0. Libellés, polices, icônes, couleurs
+     1. Bureau (ciel et collines)
+     2. Barre des tâches et bouton « démarrer »
+     3. Menu Démarrer (navigation, choix du système, animations)
+     4. Fenêtres
+     5. Accueil : fenêtre « Profil »
+     6. Compétences : cases à cocher dans des cadres
+     7. Expériences : explorateur de fichiers
+     8. Certifications, Contact (boîte de dialogue), pied de page
+     9. Ordinateur (≥ 900 px)
+    10. Animations
+   ========================================================================== */
+
+/* ---------- 0. Libellés, polices, icônes, couleurs ---------- */
+.t-cmd { display: none !important; }    /* versions « terminal » du thème Matrix */
+
+:root {
+  --t-about: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='5.5' r='3'/><path d='M2.5 14c.6-2.8 2.8-4.3 5.5-4.3s4.9 1.5 5.5 4.3'/></svg>");
+  --t-skills: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='2' width='5' height='5' rx='1'/><rect x='9' y='2' width='5' height='5' rx='1'/><rect x='2' y='9' width='5' height='5' rx='1'/><rect x='9' y='9' width='5' height='5' rx='1'/></svg>");
+  --t-xp: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.5 1.5h4.5A1.5 1.5 0 0 1 14 6v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12z'/></svg>");
+  --t-certs: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='6' r='4'/><path d='m5.5 9.2-1 4.8L8 12.3l3.5 1.7-1-4.8'/></svg>");
+  --t-contact: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3.5' width='12' height='9' rx='1.5'/><path d='m2.5 4.5 5.5 4 5.5-4'/></svg>");
+  --t-os: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='1.5' y='2.5' width='13' height='8.5' rx='1.2'/><path d='M5.5 13.5h5M8 11v2.5'/></svg>");
+  --t-fx: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2'/></svg>");
+  --i-folder: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.5 1.5h4.5A1.5 1.5 0 0 1 14 6v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12z'/></svg>");
+  --i-badge: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='6' r='4'/><path d='m5.5 9.2-1 4.8L8 12.3l3.5 1.7-1-4.8'/></svg>");
+  --i-check: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='m3.5 8.5 3 3 6-7'/></svg>");
+  --i-vol: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 6h2.5L8.5 3v10L5 10H2.5zM11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4'/></svg>");
+  --i-net: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='3.5' r='1.8'/><circle cx='3.5' cy='12.5' r='1.8'/><circle cx='12.5' cy='12.5' r='1.8'/><path d='M8 5.3v3.2M8 8.5 4.6 11M8 8.5l3.4 2.5'/></svg>");
+
+  --font: Tahoma, Verdana, "DejaVu Sans", system-ui, sans-serif;
+  --face: #ece9d8;            /* fond beige des fenêtres */
+  --frame: #0a3fd0;           /* bordure bleue des fenêtres */
+  --title: linear-gradient(#0a5ce6 0%, #3a8cff 8%, #0b5ee8 40%, #0848d0 88%, #063bb8 100%);
+  --text: #111;
+  --text-2: #4a4a4a;
+  --link: #0b46c2;
+  --field: #7f9db9;           /* bordure des champs */
+  --ok: #1d7a1d;
+}
+
+/* ---------- 1. Bureau ---------- */
+html {
+  min-height: 100%;
+  background:
+    /* nuages */
+    radial-gradient(ellipse 18% 6% at 22% 18%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(ellipse 12% 4% at 30% 15%, rgba(255, 255, 255, 0.7), transparent 70%),
+    radial-gradient(ellipse 22% 7% at 74% 28%, rgba(255, 255, 255, 0.75), transparent 70%),
+    /* collines : une grande à gauche, une plus petite à droite */
+    radial-gradient(ellipse 95% 42% at 28% 104%, #4fae2f 0 60%, transparent 60.5%),
+    radial-gradient(ellipse 80% 38% at 90% 108%, #3c9a25 0 60%, transparent 60.5%),
+    radial-gradient(ellipse 120% 30% at 50% 112%, #2e8519 0 60%, transparent 60.5%),
+    /* ciel */
+    linear-gradient(#2a67d8 0%, #5b98ec 45%, #a9cdf5 78%, #cfe5fb 100%);
+  background-attachment: fixed;
+  background-color: #5b98ec;
+  scroll-padding-top: 12px;
+}
+body {
+  margin: 0;
+  padding: 12px 8px calc(64px + env(safe-area-inset-bottom));
+  font: 14px/1.5 var(--font);
+  color: var(--text);
+}
+a { color: var(--link); }
+.accent { color: #0b46c2; }
+.dim { color: var(--text-2); }
+:focus-visible { outline: 1px dotted #000; outline-offset: 2px; }
+.skip-link { position: fixed; z-index: 100; }
+
+#matrix, .term-window, .nav__brand, .cursor, .legend, .prompt,
+.hero__stack .accent { display: none !important; }
+.hero__avatar { display: block; }
+
+/* Icône monochrome : masque SVG coloré par currentColor */
+.tag::before, .commit::before, .badge::before {
+  content: ""; display: inline-block; flex: none;
+  background: currentColor;
+  -webkit-mask: var(--i) center / contain no-repeat;
+          mask: var(--i) center / contain no-repeat;
+}
+
+/* ---------- 2. Barre des tâches ---------- */
+/* Le fond de la barre est en CSS ; l'horloge est ajoutée par js/themes/xp.js */
+body::after {
+  content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  height: calc(40px + env(safe-area-inset-bottom));
+  background: linear-gradient(#3168d5 0%, #4993e6 6%, #2157d7 14%, #2663e0 60%, #1941a5 100%);
+  border-top: 1px solid #0c2a8a;
+}
+.xp-tray {
+  position: fixed; right: 0; bottom: env(safe-area-inset-bottom); z-index: 52;
+  display: flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 12px 0 14px;
+  background: linear-gradient(#0c59b9 0%, #139ee9 8%, #18b9ff 20%, #1291e8 60%, #0d6fce 100%);
+  border-left: 1px solid #0b4a9a;
+  box-shadow: inset 1px 0 1px rgba(255, 255, 255, 0.35);
+  color: #fff; font-size: 13px;
+}
+.xp-tray .xp-ico { width: 16px; height: 16px; background: #fff; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+
+/* Le bouton du menu (main.js) devient le bouton « démarrer » */
+.nav__toggle {
+  position: fixed; left: 0; bottom: env(safe-area-inset-bottom); z-index: 60;
+  display: flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 22px 0 12px;
+  border: 0; border-radius: 0 14px 14px 0;
+  background: linear-gradient(#3c9b3c 0%, #6ec56e 10%, #3ba13b 30%, #2f8f2f 75%, #2a7d2a 100%);
+  box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  color: #fff; cursor: pointer;
+  font: italic 700 18px/1 var(--font);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+}
+.nav__toggle::after { content: "démarrer"; }
+/* Pastille ronde avec l'initiale « N » (dessin original, pas un logo) */
+.nav__burger {
+  display: grid; place-items: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #d8e8ff 60%, #9cbcf0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.nav__burger::before {
+  content: "N"; font: normal 700 13px/1 var(--font); color: #1d5fd6; text-shadow: none;
+}
+.nav__toggle:hover { filter: brightness(1.08); }
+.nav__toggle[aria-expanded="true"] { filter: brightness(0.9); }
+.nav__toggle:focus-visible { outline: 1px dotted #fff; outline-offset: -5px; }
+
+/* ---------- 3. Menu Démarrer ---------- */
+.site-header { position: static; }
+.nav__menu {
+  position: fixed; left: 0; bottom: calc(40px + env(safe-area-inset-bottom)); z-index: 58;
+  display: none;
+  width: min(330px, 100vw);
+  margin: 0; padding: 62px 0 34px;
+  list-style: none;
+  background:
+    linear-gradient(#1f5fd8, #1f5fd8) bottom / 100% 34px no-repeat,
+    #fff;
+  border: 1px solid #0b3eb0; border-radius: 8px 8px 0 0;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.nav__menu.is-open { display: block; }
+/* En-tête bleu : photo et nom (décoratif) */
+.nav__menu::before {
+  content: "Nedhir Merzoug";
+  position: absolute; top: 0; left: 0; right: 0; height: 62px;
+  display: flex; align-items: center; padding-left: 70px; box-sizing: border-box;
+  background:
+    url("../../assets/avatar.jpg") 10px center / 46px 46px no-repeat,
+    linear-gradient(#1d6ee8, #155bd8 50%, #0e4bc4);
+  color: #fff; font-weight: 700; font-size: 16px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+.nav__menu li { margin: 0; }
+.nav__menu a, .os-toggle, .fx-toggle {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; box-sizing: border-box; min-height: 44px; padding: 4px 12px;
+  border: 0; background: none; text-align: left;
+  font: 700 14px var(--font); color: #111; text-decoration: none; cursor: pointer;
+}
+.nav__menu a:hover, .nav__menu a:focus-visible,
+.os-toggle:hover, .os-toggle:focus-visible,
+.fx-toggle:hover, .fx-toggle:focus-visible {
+  background: #316ac5; color: #fff; outline: none;
+}
+/* Tuile d'icône colorée */
+.nav__menu a::before, .os-toggle::before, .fx-toggle::before {
+  content: ""; width: 32px; height: 32px; flex: none; border-radius: 6px;
+  background: var(--t) center / 60% no-repeat, var(--c);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.nav__menu a[href="#about"]   { --t: var(--t-about);   --c: linear-gradient(#5aa0ff, #1d5fd6); }
+.nav__menu a[href="#skills"]  { --t: var(--t-skills);  --c: linear-gradient(#ffb44a, #e0761c); }
+.nav__menu a[href="#xp"]      { --t: var(--t-xp);      --c: linear-gradient(#ffd75a, #d99b12); }
+.nav__menu a[href="#certs"]   { --t: var(--t-certs);   --c: linear-gradient(#c58cf5, #8443d0); }
+.nav__menu a[href="#contact"] { --t: var(--t-contact); --c: linear-gradient(#7ad66b, #2f9a2b); }
+.os-toggle { --t: var(--t-os); --c: linear-gradient(#7cc4ff, #2f7fd8); }
+.fx-toggle { --t: var(--t-fx); --c: linear-gradient(#b9b9b9, #737373); }
+/* Partie basse, bleu clair : réglages */
+.nav__menu li:has(.os-toggle) { margin-top: 6px; border-top: 1px solid #c9d6ee; }
+.nav__menu li:has(.os-toggle), .nav__menu li:has(.fx-toggle) { background: #d3e5fa; }
+.os-toggle, .fx-toggle { font-weight: 400; }
+.os-toggle__name, .fx-toggle__state { font-weight: 700; }
+
+/* ---------- 4. Fenêtres ---------- */
+.section, .hero { padding: 0; }
+.section > .container, .hero__inner {
+  position: relative;
+  max-width: 900px; margin: 0 auto 16px;
+  background: var(--face);
+  border: 3px solid var(--frame); border-top: 0;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+}
+/* Barre de titre */
+.section__title, .hero__inner::before {
+  display: flex; align-items: center;
+  height: 30px; margin: 0 -3px; padding: 0 84px 0 10px;
+  background: var(--title);
+  border-radius: 8px 8px 0 0;
+  color: #fff; font-size: 14px; font-weight: 700;
+  text-shadow: 1px 1px 1px #0a1f66;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* Boutons Réduire / Agrandir / Fermer (décoratifs) */
+.section__title::after, .hero__inner::after {
+  content: ""; position: absolute; top: 4px; right: 4px;
+  width: 70px; height: 21px;
+  background:
+    /* croix blanche du bouton Fermer */
+    linear-gradient(45deg, transparent 45%, #fff 45% 55%, transparent 55%) 53px 5px / 11px 11px no-repeat,
+    linear-gradient(-45deg, transparent 45%, #fff 45% 55%, transparent 55%) 53px 5px / 11px 11px no-repeat,
+    linear-gradient(#e8805e, #d24b22 50%, #c3391a) 48px 0 / 21px 21px no-repeat,
+    /* carré du bouton Agrandir */
+    linear-gradient(#fff, #fff) 30px 5px / 10px 2px no-repeat,
+    linear-gradient(#fff, #fff) 30px 14px / 10px 1px no-repeat,
+    linear-gradient(#fff, #fff) 30px 5px / 1px 10px no-repeat,
+    linear-gradient(#fff, #fff) 39px 5px / 1px 10px no-repeat,
+    linear-gradient(#3a8cff, #1c5fe0) 24px 0 / 21px 21px no-repeat,
+    /* trait du bouton Réduire */
+    linear-gradient(#fff, #fff) 5px 14px / 8px 2px no-repeat,
+    linear-gradient(#3a8cff, #1c5fe0) 0 0 / 21px 21px no-repeat;
+  border-radius: 3px;
+}
+.section > .container > :not(.section__title) { margin-left: 8px; margin-right: 8px; }
+.section > .container { padding-bottom: 8px; }
+.panel {
+  margin-top: 8px; padding: 12px 14px;
+  background: #fff; border: 1px solid var(--field);
+}
+.panel p { margin: 0 0 10px; }
+.panel p:last-child { margin-bottom: 0; }
+
+/* Boutons façon XP */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 30px; min-width: 88px; padding: 0 14px; box-sizing: border-box;
+  border: 1px solid #003c74; border-radius: 3px;
+  background: linear-gradient(#fff, #ecebe6 80%, #d6d0c5);
+  font: 14px var(--font); color: #000; text-decoration: none; cursor: pointer;
+}
+.btn:hover { box-shadow: inset 0 0 0 2px #f9b33a; }
+.btn--primary { box-shadow: inset 0 0 0 2px #7ba2e7; }
+.btn--primary:hover { box-shadow: inset 0 0 0 2px #f9b33a; }
+
+/* ---------- 5. Accueil : fenêtre « Profil » ---------- */
+.hero__inner { display: grid; gap: 0 16px; padding-bottom: 14px; }
+.hero__inner::before { content: "Profil — Nedhir Merzoug"; grid-column: 1 / -1; margin-bottom: 14px; }
+.hero__photo { margin: 0 auto 10px; }
+.hero__avatar {
+  width: 120px; height: 120px; border-radius: 8px;
+  border: 3px solid #fff; box-shadow: 0 0 0 1px var(--field), 2px 2px 6px rgba(0, 0, 0, 0.3);
+}
+.hero__text { padding: 0 14px; }
+.hero__name { margin: 0; font-size: 24px; color: #0b2d8a; }
+.hero__title { margin: 2px 0 8px; font-weight: 700; color: var(--text-2); }
+.hero__pitch { margin: 0 0 10px; }
+.hero__stack {
+  margin: 0 0 12px; padding: 6px 10px; list-style: none;
+  background: #fff; border: 1px solid var(--field);
+}
+.hero__stack li { padding: 2px 0; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- 6. Compétences : cases à cocher dans des cadres ---------- */
+.skills { display: grid; gap: 12px; padding-top: 10px; }
+.card {
+  position: relative; margin: 0; padding: 14px 12px 10px;
+  border: 1px solid #d0d0bf; border-radius: 4px;
+}
+/* Titre posé sur le cadre, comme une légende de groupe */
+.card__title {
+  position: absolute; top: -10px; left: 8px;
+  margin: 0; padding: 0 4px; background: var(--face);
+  font-size: 13px; font-weight: 400; color: #0046d5;
+}
+.tags { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.tag { display: flex; align-items: center; gap: 8px; }
+/* Case à cocher : la case est sur ::after, la coche (masque) sur ::before */
+.card { isolation: isolate; }
+.tag { position: relative; }
+.tag::before {
+  --i: var(--i-check);
+  width: 13px; height: 13px;
+  -webkit-mask-size: 11px; mask-size: 11px;
+  color: #21a121;
+}
+.tag::after {
+  content: ""; position: absolute; z-index: -1; left: 0; top: 50%;
+  width: 13px; height: 13px; margin-top: -7px; box-sizing: border-box;
+  border: 1px solid #1c5180;
+  background: linear-gradient(135deg, #dcdcd4, #fff);
+}
+/* Case vide : compétence en apprentissage */
+.tag--learn { color: var(--text-2); }
+.tag--learn::before { color: transparent; }
+
+/* ---------- 7. Expériences : explorateur de fichiers ---------- */
+.timeline {
+  margin: 8px 8px 0; padding: 0 0 6px; list-style: none;
+  background: #fff; border: 1px solid var(--field);
+}
+/* Barre d'adresse (décorative) */
+.timeline::before {
+  content: "Adresse   C:\\Mes documents\\Carrière";
+  display: block; margin-bottom: 6px; padding: 5px 10px;
+  background: var(--face); border-bottom: 1px solid #c9c7ba;
+  font-size: 13px; color: var(--text-2); white-space: pre;
+}
+.commit {
+  position: relative; margin: 0 6px; padding: 8px 8px 8px 70px;
+  border: 1px solid transparent;
+}
+.commit:hover { background: #e8f0fb; border-color: #b9d1f3; }
+/* Icône de dossier */
+.commit::before {
+  --i: var(--i-folder);
+  position: absolute; left: 14px; top: 8px;
+  width: 40px; height: 40px;
+  background: linear-gradient(#ffe27a, #e9b42a);
+  -webkit-mask-size: contain; mask-size: contain;
+}
+.commit[data-status="current"]::after {
+  content: "En cours"; position: absolute; left: 6px; top: 50px;
+  padding: 0 4px; border-radius: 2px;
+  background: #21a121; color: #fff; font-size: 10.5px; font-weight: 700;
+}
+.commit__role { margin: 0; font-size: 14.5px; color: #0b2d8a; }
+.commit__company { margin: 0; color: var(--text-2); font-size: 13px; }
+.commit__date { margin: 0 0 4px; color: var(--text-2); font-size: 12.5px; }
+.commit__date::before { content: "Période : "; }
+.commit__tasks { margin: 0; padding-left: 18px; font-size: 13px; }
+
+/* ---------- 8. Certifications ---------- */
+.certs {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+  margin-top: 8px; padding: 10px 6px;
+  background: #fff; border: 1px solid var(--field);
+}
+.badge { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px; }
+.badge::before { --i: var(--i-badge); width: 40px; height: 40px; margin-bottom: 4px; color: #8443d0; }
+.badge--cert::before { color: #1d5fd6; }
+.badge__code { order: 3; margin: 2px 0 0; font-size: 12px; color: var(--text-2); }
+.badge__title { margin: 0; font-size: 13px; line-height: 1.3; }
+.badge__org { margin: 0; font-size: 12px; color: var(--text-2); }
+
+/* Contact : boîte de dialogue */
+#contact .container { max-width: 560px; }
+#contact .panel { background: none; border: 0; padding: 12px 4px 4px; }
+/* Icône « information » à côté du texte d'introduction */
+.contact__intro { position: relative; min-height: 32px; margin: 0 0 12px; padding-left: 44px; }
+.contact__intro::before {
+  content: "i"; position: absolute; left: 0; top: 0;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8cc4ff, #1f5fd6 70%);
+  color: #fff; font: italic 700 20px/32px Georgia, serif; text-align: center;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.35);
+}
+.form__row { margin-bottom: 10px; }
+.form label { display: block; margin-bottom: 2px; }
+.form input, .form textarea {
+  box-sizing: border-box; width: 100%; padding: 4px 6px;
+  border: 1px solid var(--field); border-radius: 0; background: #fff;
+  font: 14px var(--font); color: #000;
+}
+.form input:focus, .form textarea:focus { outline: 1px solid #316ac5; }
+.form textarea { resize: vertical; min-height: 110px; }
+.form .btn[disabled] { opacity: 0.6; cursor: progress; }
+.form__status { min-height: 1.5em; margin: 8px 0 0; }
+.form__status.is-ok { color: var(--ok); }
+.form__status.is-error { color: #b00; }
+.contact__alt { margin: 10px 0 0; }
+
+/* Pied de page */
+.footer { padding: 2px 10px 0; text-align: center; color: #fff; font-size: 12.5px; }
+.footer p { margin: 0; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7); }
+
+/* ---------- 9. Tablette et ordinateur ---------- */
+@media (min-width: 640px) {
+  body { padding: 20px 20px 70px; }
+  .hero__inner { grid-template-columns: auto 1fr; align-items: start; }
+  .hero__photo { margin: 0 0 0 14px; }
+  .skills { grid-template-columns: repeat(2, 1fr); gap: 16px 12px; }
+  .certs { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 900px) {
+  body { padding-top: 28px; }
+  .section > .container, .hero__inner { margin-bottom: 24px; }
+  .skills { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- 10. Animations (seulement si fx activé) ---------- */
+.fx-on .reveal { opacity: 0; transition: opacity 0.3s ease; }
+.fx-on .reveal.is-visible { opacity: 1; }
+.fx-on .nav__menu.is-open { animation: xp-menu 0.18s ease-out; }
+@keyframes xp-menu { from { transform: translateY(12px); opacity: 0; } }

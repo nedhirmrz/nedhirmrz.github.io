@@ -1,0 +1,446 @@
+/* ==========================================================================
+   Thème LINUX — bureau inspiré de GNOME, avec une touche de terminal
+   Tout est recréé en CSS : aucun logo, fond d'écran ni icône officiels.
+   Police : Cantarell si l'ordinateur l'a, sinon Inter (libre, OFL) ;
+   terminal en JetBrains Mono (libre, OFL).
+   Organisation :
+     0. Libellés, polices, icônes, couleurs (clair / sombre)
+     1. Base et bureau
+     2. Barre du haut (fond en CSS, contenu ajouté par js/themes/linux.js)
+     3. Dock (navigation)
+     4. Fenêtres
+     5. Accueil : boîte « À propos »
+     6. Compétences : sortie de « kubectl get skills »
+     7. Expériences : façon « systemctl status »
+     8. Certifications : gestionnaire de fichiers ; Contact ; pied de page
+     9. Ordinateur (≥ 900 px)
+    10. Animations
+   ========================================================================== */
+
+/* ---------- 0. Libellés, polices, icônes, couleurs ---------- */
+.t-cmd { display: none !important; }    /* versions « terminal » du thème Matrix */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --i-grid: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='2' width='5' height='5' rx='1'/><rect x='9' y='2' width='5' height='5' rx='1'/><rect x='2' y='9' width='5' height='5' rx='1'/><rect x='9' y='9' width='5' height='5' rx='1'/></svg>");
+  --i-spark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2'/></svg>");
+  --i-wifi: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M1.8 6.2a9 9 0 0 1 12.4 0M4 8.6a5.8 5.8 0 0 1 8 0M6.2 11a2.6 2.6 0 0 1 3.6 0'/><circle cx='8' cy='13' r='.6'/></svg>");
+  --i-vol: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 6h2.5L8.5 3v10L5 10H2.5zM11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4'/></svg>");
+  --i-bat: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='1.5' y='5' width='11.5' height='6' rx='1.2'/><path d='M14.5 7v2M3.5 7h6v2h-6z'/></svg>");
+  --i-power: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2v6'/><path d='M4.6 4.2a5 5 0 1 0 6.8 0'/></svg>");
+  --i-close: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='m4 4 8 8M12 4l-8 8'/></svg>");
+  --i-badge: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='6' r='4'/><path d='m5.5 9.2-1 4.8L8 12.3l3.5 1.7-1-4.8'/></svg>");
+  --d-about: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='5.5' r='3'/><path d='M2.5 14c.6-2.8 2.8-4.3 5.5-4.3s4.9 1.5 5.5 4.3'/></svg>");
+  --d-skills: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='1.5' y='2.5' width='13' height='11' rx='1.5'/><path d='m4.5 6.5 2 1.8-2 1.8M8 10.5h3.5'/></svg>");
+  --d-xp: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='4.5' width='12' height='9' rx='1.5'/><path d='M5.5 4.5v-1A1.5 1.5 0 0 1 7 2h2a1.5 1.5 0 0 1 1.5 1.5v1M2 8.5h12'/></svg>");
+  --d-certs: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='6' r='4'/><path d='m5.5 9.2-1 4.8L8 12.3l3.5 1.7-1-4.8'/></svg>");
+  --d-contact: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3.5' width='12' height='9' rx='1.5'/><path d='m2.5 4.5 5.5 4 5.5-4'/></svg>");
+
+  --font: Cantarell, Inter, system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+  /* Fond d'écran original : dégradés superposés */
+  --wallpaper:
+    radial-gradient(circle at 78% 22%, rgba(255, 170, 90, 0.55), transparent 32%),
+    radial-gradient(circle at 18% 78%, rgba(90, 200, 190, 0.45), transparent 38%),
+    linear-gradient(150deg, #2a2050 0%, #3b2f6e 40%, #1f4f6b 100%);
+  --win: #fafafb;              /* fond de fenêtre */
+  --head: #ebebed;             /* barre d'en-tête */
+  --view: #ffffff;             /* zone de contenu (liste, champ) */
+  --line: rgba(0, 0, 0, 0.11);
+  --text: #241f31;
+  --text-2: #5e5c64;
+  --accent: #1c64c8;
+  --on-accent: #fff;
+  --ok: #1d7a43;
+  --entry: rgba(0, 0, 0, 0.06);
+  /* Terminal (identique en clair et en sombre) */
+  --term: #1e1e22;
+  --term-head: #2c2c31;
+  --term-fg: #e8e8ea;
+  --term-dim: #9a9aa2;
+  --term-ok: #5fe08f;
+  --term-warn: #f5d95a;
+  --term-blue: #8cbcf5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --win: #2a2a2e;
+    --head: #222226;
+    --view: #303035;
+    --line: rgba(255, 255, 255, 0.1);
+    --text: #f2f2f4;
+    --text-2: #b4b4bc;
+    --accent: #7fb2f0;
+    --on-accent: #101014;
+    --ok: #6ad897;
+    --entry: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ---------- 1. Base et bureau ---------- */
+html {
+  min-height: 100%;
+  background: var(--wallpaper) fixed;
+  background-color: #2a2050;
+  scroll-padding-top: 56px;
+  color-scheme: light dark;
+}
+body {
+  margin: 0;
+  padding: 50px 10px calc(96px + env(safe-area-inset-bottom));
+  font: 15px/1.55 var(--font);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+strong { font-weight: 700; }
+.accent { color: var(--accent); }
+.dim { color: var(--text-2); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.skip-link { position: fixed; z-index: 100; border-radius: 6px; }
+
+#matrix, .term-window, .nav__toggle, .nav__brand, .cursor, .legend,
+.prompt, .hero__stack .accent { display: none !important; }
+.hero__avatar { display: block; }
+
+/* Icône monochrome : masque SVG coloré par currentColor */
+.os-toggle::before, .fx-toggle::before, .lx-ico,
+.section__title::after, .badge::before {
+  content: ""; display: inline-block; flex: none;
+  width: 16px; height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--i) center / contain no-repeat;
+          mask: var(--i) center / contain no-repeat;
+}
+
+/* ---------- 2. Barre du haut ---------- */
+/* Le fond noir est en CSS : la barre existe même avant le script. */
+body::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  height: 36px; background: #0c0c0e;
+}
+.lx-topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 52; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 14px; font-weight: 600;
+  pointer-events: none;
+}
+.lx-topbar > * { pointer-events: auto; }
+.lx-activities {
+  position: absolute; left: 4px; top: 4px; height: 28px; padding: 0 12px;
+  border: 0; border-radius: 14px; background: transparent;
+  font: inherit; color: inherit; cursor: pointer;
+}
+.lx-activities:hover, .lx-activities:focus-visible { background: rgba(255, 255, 255, 0.16); }
+.lx-clock .lx-date { display: none; }
+.lx-tray { display: none; }
+
+/* Boutons Système et Animations : dans la barre du haut, à droite */
+.nav__menu li:has(.os-toggle),
+.nav__menu li:has(.fx-toggle) { position: fixed; top: 4px; z-index: 60; }
+.nav__menu li:has(.fx-toggle) { right: 6px; }
+.nav__menu li:has(.os-toggle) { right: 82px; }    /* 6 px + bouton Animations (70 px) + 6 px */
+
+.os-toggle, .fx-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 10px;
+  border: 0; border-radius: 14px; background: transparent;
+  font: 600 13px var(--font); color: #fff; cursor: pointer;
+}
+.os-toggle:hover, .fx-toggle:hover { background: rgba(255, 255, 255, 0.16); }
+.os-toggle:focus-visible, .fx-toggle:focus-visible { outline-color: #fff; }
+.os-toggle::before { --i: var(--i-grid); }
+.os-toggle .t-label { display: none; }
+
+/* Animations : interrupteur ; le texte reste lu par les lecteurs d'écran */
+.fx-toggle { width: 70px; padding: 0 8px; font-size: 0; }
+.fx-toggle::before { --i: var(--i-spark); }
+.fx-toggle::after {
+  content: ""; width: 32px; height: 18px; border-radius: 9px; flex: none;
+  background: radial-gradient(circle at 23px 9px, #fff 6px, transparent 6.5px), #3584e4;
+}
+.fx-toggle[aria-pressed="false"]::after {
+  background: radial-gradient(circle at 9px 9px, #fff 6px, transparent 6.5px), #55555c;
+}
+
+/* ---------- 3. Dock (navigation) ---------- */
+.site-header { position: static; }
+.nav__menu {
+  position: fixed; left: 6px; right: 6px; bottom: calc(6px + env(safe-area-inset-bottom)); z-index: 55;
+  display: flex; margin: 0; padding: 6px 4px;
+  list-style: none;
+  background: rgba(24, 24, 28, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+/* Le flou est sur un calque : sur l'élément lui-même, il piégerait les
+   boutons position:fixed qu'il contient. */
+.nav__menu::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  pointer-events: none;
+}
+.nav__menu li { flex: 1; min-width: 0; }
+.nav__menu a {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 2px 0 4px; border-radius: 12px;
+  font-size: 10px; color: #e6e6ea; text-decoration: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* Tuile d'application : couleur propre + pictogramme blanc */
+.nav__menu a::before {
+  content: ""; width: 34px; height: 34px; border-radius: 10px; flex: none;
+  background: var(--d) center / 58% no-repeat, var(--c);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+.nav__menu a[href="#about"]   { --d: var(--d-about);   --c: linear-gradient(#4a90e8, #2a6bc8); }
+.nav__menu a[href="#skills"]  { --d: var(--d-skills);  --c: linear-gradient(#4a4a52, #26262b); }
+.nav__menu a[href="#xp"]      { --d: var(--d-xp);      --c: linear-gradient(#f29a4a, #d9682a); }
+.nav__menu a[href="#certs"]   { --d: var(--d-certs);   --c: linear-gradient(#a77ce8, #7a4fc4); }
+.nav__menu a[href="#contact"] { --d: var(--d-contact); --c: linear-gradient(#4cc47a, #2a9455); }
+.nav__menu a:hover { background: rgba(255, 255, 255, 0.1); }
+.nav__menu a.is-active { color: #fff; font-weight: 700; }
+/* Point « application ouverte » sous la section en cours */
+.nav__menu a.is-active::after {
+  content: ""; position: absolute; top: 39px; left: 50%; width: 4px; height: 4px;
+  margin-left: -2px; border-radius: 50%; background: #fff;
+}
+
+/* ---------- 4. Fenêtres ---------- */
+.section, .hero { padding: 0; }
+.section > .container, .hero__inner {
+  position: relative;
+  max-width: 920px; margin: 0 auto 18px;
+  background: var(--win);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18), 0 10px 30px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+/* Le titre de section devient la barre d'en-tête de la fenêtre */
+.section__title {
+  display: flex; align-items: center; justify-content: center;
+  height: 46px; margin: 0; padding: 0 52px;
+  background: var(--head); border-bottom: 1px solid var(--line);
+  font-size: 15px; font-weight: 700; text-align: center;
+}
+/* Bouton « fermer » décoratif, à droite de l'en-tête */
+.section__title::after {
+  --i: var(--i-close);
+  position: absolute; top: 11px; right: 12px;
+  width: 24px; height: 24px; border-radius: 50%;
+  -webkit-mask-size: 12px; mask-size: 12px;
+  background: var(--text);
+  box-shadow: inset 0 0 0 30px var(--entry);
+  opacity: 0.7;
+}
+.panel { padding: 18px 20px; }
+.panel p { margin: 0 0 12px; }
+.panel p:last-child { margin-bottom: 0; }
+
+/* ---------- 5. Accueil : boîte « À propos » ---------- */
+.hero__inner {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 64px 20px 24px; text-align: center;
+}
+.hero__inner::before {
+  content: "Profil"; position: absolute; top: 0; left: 0; right: 0;
+  height: 46px; line-height: 46px;
+  background: var(--head); border-bottom: 1px solid var(--line);
+  font-size: 15px; font-weight: 700;
+}
+.hero__photo { margin: 0 0 12px; }
+.hero__avatar {
+  width: 112px; height: 112px; border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--win), 0 0 0 5px var(--line);
+}
+.hero__name { margin: 4px 0 2px; font-size: 26px; line-height: 1.2; font-weight: 800; }
+.hero__title {
+  display: inline-block; margin: 6px 0 12px; padding: 2px 12px;
+  border-radius: 12px; background: var(--entry);
+  font-size: 13px; font-weight: 600; color: var(--text-2);
+}
+.hero__pitch { margin: 0 auto 14px; max-width: 56ch; color: var(--text-2); }
+/* Détails façon liste de propriétés */
+.hero__stack {
+  width: 100%; max-width: 560px; margin: 0 0 18px; padding: 0;
+  list-style: none; text-align: left;
+  background: var(--view); border: 1px solid var(--line); border-radius: 10px;
+}
+.hero__stack li { padding: 10px 14px; font-size: 14px; }
+.hero__stack li + li { border-top: 1px solid var(--line); }
+.hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 0 18px; border-radius: 18px;
+  background: var(--entry); color: var(--text);
+  font: 600 14px var(--font); text-decoration: none;
+  border: 0; cursor: pointer;
+}
+.btn:hover { filter: brightness(0.95); }
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+
+/* ---------- 6. Compétences : sortie de « kubectl get skills » ---------- */
+#skills .container { background: var(--term); color: var(--term-fg); }
+#skills .section__title { background: var(--term-head); border-color: rgba(255, 255, 255, 0.08); color: #fff; }
+#skills .section__title::after { background: #fff; box-shadow: none; }
+.skills {
+  padding: 14px 16px 18px;
+  font: 13px/1.6 var(--mono);
+}
+.card { margin: 0 0 14px; }
+/* Ligne de commande : on affiche le nom court du dossier (version terminal) */
+.card__title { margin: 0; font: inherit; color: var(--term-fg); }
+.card__title .t-label { display: none; }
+.card__title .t-cmd { display: inline !important; }
+.card__title .t-cmd .dim { display: none; }
+.card__title::before { content: "$ "; color: var(--term-ok); }
+.card__title .t-cmd::before { content: "kubectl get skills -n "; color: var(--term-fg); }
+/* En-tête des colonnes */
+.card__title::after {
+  content: "STATUS    READY"; display: block;
+  text-align: right; white-space: pre; color: var(--term-dim);
+}
+.tags { margin: 0; padding: 0; list-style: none; }
+.tags::before { content: "NAME"; display: block; margin-top: -1.6em; color: var(--term-dim); width: fit-content; }
+.tag { display: flex; gap: 0; }
+.tag::before, .tag::after { box-sizing: content-box; }
+.tag::before { content: "Running"; order: 1; flex: none; width: 10ch; margin-left: auto; padding-left: 1ch; color: var(--term-ok); }
+.tag::after  { content: "1/1"; order: 2; flex: none; width: 5ch; }
+.tag--learn::before { content: "Pending"; color: var(--term-warn); }
+.tag--learn::after  { content: "0/1"; }
+/* Invite finale avec curseur */
+.skills::after { content: "$ \2588"; color: var(--term-ok); }
+
+/* ---------- 7. Expériences : façon « systemctl status » ---------- */
+.timeline { margin: 0; padding: 6px 0; list-style: none; }
+.commit { padding: 14px 20px 16px; }
+.commit + .commit { border-top: 1px solid var(--line); }
+.commit__role { margin: 0; font-size: 16px; line-height: 1.35; }
+.commit__role::before { content: "\25CB  "; color: var(--text-2); }     /* ○ terminé */
+.commit[data-status="current"] .commit__role::before { content: "\25CF  "; color: var(--ok); }  /* ● en cours */
+.commit__company { margin: 2px 0 0 22px; color: var(--text-2); font-size: 14px; }
+.commit__date { margin: 4px 0 8px 22px; font: 12.5px/1.5 var(--mono); color: var(--text-2); }
+.commit__date::before { content: "Active : inactive (terminé) · "; }
+.commit[data-status="current"] .commit__date::before { content: "Active : active (en cours) depuis "; }
+.commit[data-status="current"] .commit__date { color: var(--ok); }
+.commit__tasks { margin: 0 0 0 22px; padding-left: 18px; font-size: 14px; }
+.commit__tasks li { margin-bottom: 3px; }
+
+/* ---------- 8. Certifications : gestionnaire de fichiers ---------- */
+.certs {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+  padding: 16px 12px; background: var(--view);
+}
+.badge {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 10px 6px; border-radius: 10px;
+}
+.badge:hover { background: var(--entry); }
+/* Icône du « fichier » : médaille, bleue pour une certification */
+.badge::before {
+  --i: var(--i-badge);
+  width: 44px; height: 44px; margin-bottom: 8px;
+  color: #8a5fd6;
+}
+.badge--cert::before { color: #3b82e0; }
+.badge__code {
+  order: 3; margin: 4px 0 0; padding: 0 8px; border-radius: 8px;
+  background: var(--entry); font: 11.5px/1.7 var(--mono); color: var(--text-2);
+}
+.badge__title { margin: 0; font-size: 13.5px; line-height: 1.3; }
+.badge__org { margin: 2px 0 0; font-size: 12.5px; color: var(--text-2); }
+
+/* ---------- Contact : boîte de dialogue ---------- */
+.contact__intro { margin: 0 0 14px; }
+.form__row { margin-bottom: 12px; }
+.form label { display: block; margin-bottom: 4px; font-size: 13.5px; font-weight: 600; }
+.form input, .form textarea {
+  box-sizing: border-box; width: 100%; padding: 8px 12px;
+  border: 0; border-radius: 8px;
+  background: var(--entry); color: var(--text);
+  font: 15px/1.4 var(--font);
+}
+.form input:focus, .form textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.form textarea { resize: vertical; min-height: 120px; }
+.form .btn { margin-top: 4px; }
+.form .btn[disabled] { opacity: 0.6; cursor: progress; }
+.form__status { min-height: 1.5em; margin: 10px 0 0; font-size: 14px; }
+.form__status.is-ok { color: var(--ok); }
+.form__status.is-error { color: #c01c28; }
+@media (prefers-color-scheme: dark) { .form__status.is-error { color: #ff7b85; } }
+.contact__alt { margin: 14px 0 0; font-size: 14px; color: var(--text-2); }
+
+/* Pied de page : posé sur le bureau */
+.footer { padding: 4px 12px 0; text-align: center; color: rgba(255, 255, 255, 0.85); font-size: 13px; }
+.footer p { margin: 0; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+
+/* ---------- 9. Tablette et ordinateur ---------- */
+@media (min-width: 640px) {
+  body { padding-left: 24px; padding-right: 24px; }
+  .certs { grid-template-columns: repeat(4, 1fr); }
+  .hero__name { font-size: 30px; }
+  .lx-clock .lx-date { display: inline; }
+}
+
+@media (min-width: 900px) {
+  body { padding-top: 60px; padding-bottom: 112px; }
+  .section > .container, .hero__inner { margin-bottom: 26px; }
+  .skills { padding: 16px 22px 20px; font-size: 13.5px; }
+  .card__title::after, .tags { max-width: 640px; }
+
+  /* Zone de notification à droite de la barre du haut */
+  .lx-tray {
+    position: absolute; right: 8px; top: 4px; height: 28px; width: 104px;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    border-radius: 14px;
+  }
+  .nav__menu li:has(.fx-toggle) { right: 118px; }
+  .nav__menu li:has(.os-toggle) { right: 194px; }
+  .os-toggle .t-label { display: inline; white-space: pre; font-weight: 400; opacity: 0.8; }
+  .os-toggle { gap: 0; }
+  .os-toggle::before { margin-right: 8px; }
+
+  /* Dock flottant, centré, libellés en info-bulle */
+  .nav__menu {
+    left: 0; right: 0; bottom: 14px; width: fit-content; margin: 0 auto;
+    padding: 8px; gap: 4px; border-radius: 24px;
+  }
+  .nav__menu li { flex: none; }
+  .nav__menu a { width: 56px; padding: 4px 0 8px; overflow: visible; }
+  .nav__menu a::before { width: 44px; height: 44px; border-radius: 12px; }
+  .nav__menu a.is-active::after { top: auto; bottom: 1px; }
+  .nav__menu .t-label {
+    position: absolute; bottom: calc(100% + 14px); left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 12px; border-radius: 10px;
+    background: rgba(20, 20, 24, 0.94); color: #fff;
+    font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none;
+  }
+  .nav__menu a:hover .t-label,
+  .nav__menu a:focus-visible .t-label { opacity: 1; }
+}
+
+/* ---------- 10. Animations (seulement si fx activé) ---------- */
+.fx-on .reveal { opacity: 0; transform: scale(0.97); transition: opacity 0.35s ease, transform 0.35s ease; }
+.fx-on .reveal.is-visible { opacity: 1; transform: none; }
+.fx-on .nav__menu a::before { transition: transform 0.15s ease; }
+.fx-on .nav__menu a:hover::before { transform: translateY(-3px); }
+.fx-on .nav__menu .t-label { transition: opacity 0.15s ease; }
+.fx-on .skills::after { animation: lx-blink 1s steps(1) infinite; }
+@keyframes lx-blink { 50% { opacity: 0; } }

@@ -33,21 +33,56 @@
   <!-- Favicon -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-  <!-- Police chargée en priorité (hébergée localement, aucun appel externe) -->
-  <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <!-- Styles communs à tous les thèmes -->
+  <link rel="stylesheet" href="css/base.css">
 
-  <!-- Active ou non les animations AVANT l'affichage (évite un flash).
-       Règle : choix du visiteur (bouton fx) > réglage système prefers-reduced-motion. -->
+  <!-- ============================================================
+       CHOIX DU THÈME, AVANT l'affichage (évite un flash).
+       - Thème : ?theme= dans l'URL > choix mémorisé > Matrix.
+       - Animations : bouton [fx] mémorisé > réglage prefers-reduced-motion.
+       Seule la feuille de style (et le script) du thème actif est chargée.
+       La liste des thèmes est dans window.SITE_THEMES : pour en ajouter
+       un, l'ajouter ici et créer css/themes/<id>.css + js/themes/<id>.js.
+       ============================================================ -->
   <script>
     (function () {
-      var saved = null;
-      try { saved = localStorage.getItem('fx'); } catch (e) {}
+      var THEMES = ['matrix', 'win11', 'linux', 'xp'];   // thèmes disponibles (le premier = défaut)
+      var root = document.documentElement;
+      var store = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+      var param = new URLSearchParams(location.search).get('theme');
+      var saved = store('theme');
+      var theme = THEMES.indexOf(param) !== -1 ? param
+                : THEMES.indexOf(saved) !== -1 ? saved
+                : 'matrix';
+
+      var fx = store('fx');
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var on = saved ? saved === 'on' : !reduce;
-      document.documentElement.classList.add('js', on ? 'fx-on' : 'fx-off');
+      var on = fx ? fx === 'on' : !reduce;
+
+      root.setAttribute('data-theme', theme);
+      root.classList.add('js', on ? 'fx-on' : 'fx-off');
+
+      // Première visite : on masque la page le temps que l'écran de choix
+      // d'OS (js/boot.js) s'affiche ; filet de sécurité si le script échoue.
+      var first = THEMES.indexOf(param) === -1 && THEMES.indexOf(saved) === -1;
+      if (first) {
+        root.classList.add('os-intro');
+        setTimeout(function () { if (!window.SiteOS) root.classList.remove('os-intro'); }, 4000);
+      }
+      window.SITE_THEMES = THEMES;
+
+      // Écrites pendant l'analyse de la page : la feuille bloque l'affichage
+      // comme une balise <link> classique, donc aucun flash de page sans style.
+      if (theme === 'matrix') {
+        document.write('<link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>');
+      }
+      document.write('<link rel="stylesheet" id="theme-css" href="css/themes/' + theme + '.css">');
+      document.write('<script src="js/themes/' + theme + '.js" defer><\/script>');
     })();
   </script>
+  <!-- Sans JavaScript : thème Matrix, contenu complet (référencement) -->
+  <noscript><link rel="stylesheet" href="css/themes/matrix.css"></noscript>
 
   <!-- Données structurées (aide Google à comprendre qu'il s'agit d'un profil) -->
   <script type="application/ld+json">
@@ -76,7 +111,7 @@
        ============================================================ -->
   <header class="site-header">
     <nav class="nav container" aria-label="Navigation principale">
-      <a class="nav__brand" href="#top">nadiroo<span class="accent">@</span>paris<span class="dim">:~$</span></a>
+      <a class="nav__brand" href="#top"><span class="t-cmd">nadiroo<span class="accent">@</span>paris<span class="dim">:~$</span></span><span class="t-label">Nedhir Merzoug</span></a>
 
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
         <span class="sr-only">Ouvrir le menu</span>
@@ -84,15 +119,21 @@
       </button>
 
       <ul class="nav__menu" id="nav-menu">
-        <li><a href="#about">~/about</a></li>
-        <li><a href="#skills">~/skills</a></li>
-        <li><a href="#xp">~/xp</a></li>
-        <li><a href="#certs">~/certs</a></li>
-        <li><a href="#contact">~/contact</a></li>
+        <li><a href="#about"><span class="t-cmd">~/about</span><span class="t-label">À propos</span></a></li>
+        <li><a href="#skills"><span class="t-cmd">~/skills</span><span class="t-label">Compétences</span></a></li>
+        <li><a href="#xp"><span class="t-cmd">~/xp</span><span class="t-label">Expériences</span></a></li>
+        <li><a href="#certs"><span class="t-cmd">~/certs</span><span class="t-label">Certifications</span></a></li>
+        <li><a href="#contact"><span class="t-cmd">~/contact</span><span class="t-label">Contact</span></a></li>
+        <li>
+          <!-- Ouvre l'écran de choix d'OS (js/boot.js) -->
+          <button class="os-toggle" type="button" aria-haspopup="dialog" title="Changer de système (thème du site)">
+            <span class="t-cmd">[os: </span><span class="t-label">Système : </span><span class="os-toggle__name">Matrix</span><span class="t-cmd"> ▾]</span>
+          </button>
+        </li>
         <li>
           <!-- Bouton pour couper / remettre les animations -->
           <button class="fx-toggle" type="button" aria-pressed="true" title="Activer / désactiver les animations">
-            [fx: <span class="fx-toggle__state">on</span>]
+            <span class="t-cmd">[fx: </span><span class="t-label">Animations<span class="t-sep"> :</span> </span><span class="fx-toggle__state">on</span><span class="t-cmd">]</span>
           </button>
         </li>
       </ul>
@@ -106,8 +147,10 @@
          ============================================================ -->
     <section class="hero" id="top">
       <div class="container hero__inner">
-        <!-- Portrait façon Matrix, dans une fenêtre de terminal.
-             Pour le changer : remplacer assets/portrait-neo.jpg (image carrée). -->
+        <!-- Portraits : chaque thème affiche l'un ou l'autre.
+             - assets/portrait-neo.jpg : version Matrix (fenêtre de terminal)
+             - assets/avatar.jpg       : photo couleur (Windows 11, Linux, XP),
+               chargée en différé, donc jamais téléchargée dans le thème Matrix -->
         <figure class="hero__photo">
           <div class="term-window">
             <div class="term-window__bar" aria-hidden="true">
@@ -118,10 +161,12 @@
                    alt="Portrait de Nedhir Merzoug façon Matrix, en caractères verts, avec des lunettes de soleil à la Neo">
             </div>
           </div>
+          <img class="hero__avatar" src="assets/avatar.jpg" width="192" height="192" loading="lazy"
+               alt="Photo de Nedhir Merzoug, souriant, avec des lunettes de soleil">
         </figure>
 
         <div class="hero__text">
-        <p class="prompt"><span class="prompt__user">nadiroo@paris</span>:<span class="prompt__path">~</span>$ <span class="js-type" data-delay="300">whoami</span><span class="cursor" aria-hidden="true"></span></p>
+        <p class="prompt t-cmd"><span class="prompt__user">nadiroo@paris</span>:<span class="prompt__path">~</span>$ <span class="js-type" data-delay="300">whoami</span><span class="cursor" aria-hidden="true"></span></p>
 
         <h1 class="hero__name glitch" data-text="Nedhir Merzoug">Nedhir Merzoug</h1>
 
@@ -135,12 +180,12 @@
 
         <ul class="hero__stack" aria-label="Domaines">
           <li><span class="accent">&gt;</span> Entra ID · Intune · Exchange Online · Defender</li>
-          <li><span class="accent">&gt;</span> next: Systèmes &amp; Réseaux <span class="dim">→</span> DevOps / Kubernetes</li>
+          <li><span class="t-cmd"><span class="accent">&gt;</span> next: Systèmes &amp; Réseaux <span class="dim">→</span> DevOps / Kubernetes</span><span class="t-label">Objectif : Systèmes &amp; Réseaux → DevOps / Kubernetes</span></li>
         </ul>
 
         <div class="hero__cta">
-          <a class="btn btn--primary" href="https://www.linkedin.com/in/nedhir01" target="_blank" rel="noopener">[ LinkedIn ]</a>
-          <a class="btn" href="#contact">[ ./contact ]</a>
+          <a class="btn btn--primary" href="https://www.linkedin.com/in/nedhir01" target="_blank" rel="noopener"><span class="t-cmd">[ </span>LinkedIn<span class="t-cmd"> ]</span></a>
+          <a class="btn" href="#contact"><span class="t-cmd">[ ./contact ]</span><span class="t-label">Me contacter</span></a>
         </div>
         </div><!-- /.hero__text -->
       </div>
@@ -151,7 +196,7 @@
          ============================================================ -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <h2 class="section__title" id="about-title"><span class="dim">$</span> <span class="js-type">cat about.md</span></h2>
+        <h2 class="section__title" id="about-title"><span class="t-label">À propos</span><span class="t-cmd"><span class="dim">$</span> <span class="js-type">cat about.md</span></span></h2>
 
         <div class="panel reveal">
           <p>
@@ -183,13 +228,13 @@
          ============================================================ -->
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <h2 class="section__title" id="skills-title"><span class="dim">$</span> <span class="js-type">ls ~/skills/</span></h2>
+        <h2 class="section__title" id="skills-title"><span class="t-label">Compétences</span><span class="t-cmd"><span class="dim">$</span> <span class="js-type">ls ~/skills/</span></span></h2>
 
         <p class="legend"><span class="accent">●</span> en production &nbsp;&nbsp; <span class="dim">○</span> en apprentissage</p>
 
         <div class="skills">
           <article class="card reveal">
-            <h3 class="card__title"><span class="dim">~/skills/</span>microsoft-365</h3>
+            <h3 class="card__title"><span class="t-label">Microsoft 365</span><span class="t-cmd"><span class="dim">~/skills/</span>microsoft-365</span></h3>
             <ul class="tags">
               <li class="tag">Entra ID</li>
               <li class="tag">Exchange Online</li>
@@ -201,7 +246,7 @@
           </article>
 
           <article class="card reveal">
-            <h3 class="card__title"><span class="dim">~/skills/</span>securite</h3>
+            <h3 class="card__title"><span class="t-label">Sécurité</span><span class="t-cmd"><span class="dim">~/skills/</span>securite</span></h3>
             <ul class="tags">
               <li class="tag">Microsoft Defender</li>
               <li class="tag">Microsoft Purview</li>
@@ -211,7 +256,7 @@
           </article>
 
           <article class="card reveal">
-            <h3 class="card__title"><span class="dim">~/skills/</span>systemes</h3>
+            <h3 class="card__title"><span class="t-label">Systèmes</span><span class="t-cmd"><span class="dim">~/skills/</span>systemes</span></h3>
             <ul class="tags">
               <li class="tag">Windows 10 / 11</li>
               <li class="tag">Windows Server</li>
@@ -223,7 +268,7 @@
           </article>
 
           <article class="card reveal">
-            <h3 class="card__title"><span class="dim">~/skills/</span>reseau</h3>
+            <h3 class="card__title"><span class="t-label">Réseau</span><span class="t-cmd"><span class="dim">~/skills/</span>reseau</span></h3>
             <ul class="tags">
               <li class="tag">TCP/IP</li>
               <li class="tag">Wi-Fi</li>
@@ -234,7 +279,7 @@
           </article>
 
           <article class="card reveal">
-            <h3 class="card__title"><span class="dim">~/skills/</span>automatisation</h3>
+            <h3 class="card__title"><span class="t-label">Automatisation</span><span class="t-cmd"><span class="dim">~/skills/</span>automatisation</span></h3>
             <ul class="tags">
               <li class="tag">PowerShell</li>
               <li class="tag tag--learn">Bash</li>
@@ -246,7 +291,7 @@
           </article>
 
           <article class="card reveal">
-            <h3 class="card__title"><span class="dim">~/skills/</span>support-&amp;-soft-skills</h3>
+            <h3 class="card__title"><span class="t-label">Support &amp; savoir-être</span><span class="t-cmd"><span class="dim">~/skills/</span>support-&amp;-soft-skills</span></h3>
             <ul class="tags">
               <li class="tag">Support VIP</li>
               <li class="tag">Ticketing / ITSM</li>
@@ -266,12 +311,12 @@
          ============================================================ -->
     <section class="section" id="xp" aria-labelledby="xp-title">
       <div class="container">
-        <h2 class="section__title" id="xp-title"><span class="dim">$</span> <span class="js-type">git log --career</span></h2>
+        <h2 class="section__title" id="xp-title"><span class="t-label">Expériences</span><span class="t-cmd"><span class="dim">$</span> <span class="js-type">git log --career</span></span></h2>
 
         <ol class="timeline">
-          <!-- Poste actuel -->
-          <li class="commit reveal">
-            <p class="commit__meta"><span class="commit__hash">commit 7f3a9c2</span> <span class="commit__head">(HEAD -&gt; main)</span></p>
+          <!-- Poste actuel : data-status="current" ; postes terminés : data-status="done" -->
+          <li class="commit reveal" data-status="current">
+            <p class="commit__meta t-cmd"><span class="commit__hash">commit 7f3a9c2</span> <span class="commit__head">(HEAD -&gt; main)</span></p>
             <h3 class="commit__role">Technicien support proximité VIP</h3>
             <p class="commit__company">IT Systèmes <span class="dim">·</span> Grand Paris</p>
             <p class="commit__date">sept. 2024 — aujourd'hui</p>
@@ -283,8 +328,8 @@
             </ul>
           </li>
 
-          <li class="commit reveal">
-            <p class="commit__meta"><span class="commit__hash">commit 4b81e06</span></p>
+          <li class="commit reveal" data-status="done">
+            <p class="commit__meta t-cmd"><span class="commit__hash">commit 4b81e06</span></p>
             <h3 class="commit__role">Technicien assistance informatique</h3>
             <p class="commit__company">Consort Group <span class="dim">·</span> Puteaux</p>
             <p class="commit__date">2024</p>
@@ -296,8 +341,8 @@
             </ul>
           </li>
 
-          <li class="commit reveal">
-            <p class="commit__meta"><span class="commit__hash">commit 1c5d2fa</span></p>
+          <li class="commit reveal" data-status="done">
+            <p class="commit__meta t-cmd"><span class="commit__hash">commit 1c5d2fa</span></p>
             <h3 class="commit__role">Designer Web indépendant</h3>
             <p class="commit__company">Freelance <span class="dim">·</span> Paris</p>
             <p class="commit__date">avr. 2015 — févr. 2023</p>
@@ -316,7 +361,7 @@
          ============================================================ -->
     <section class="section" id="certs" aria-labelledby="certs-title">
       <div class="container">
-        <h2 class="section__title" id="certs-title"><span class="dim">$</span> <span class="js-type">ls ~/certs/ ~/formation/</span></h2>
+        <h2 class="section__title" id="certs-title"><span class="t-label">Certifications et formations</span><span class="t-cmd"><span class="dim">$</span> <span class="js-type">ls ~/certs/ ~/formation/</span></span></h2>
 
         <div class="certs">
           <article class="badge badge--cert reveal">
@@ -361,22 +406,22 @@
          ============================================================ -->
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <h2 class="section__title" id="contact-title"><span class="dim">$</span> <span class="js-type">./contact.sh</span></h2>
+        <h2 class="section__title" id="contact-title"><span class="t-label">Contact</span><span class="t-cmd"><span class="dim">$</span> <span class="js-type">./contact.sh</span></span></h2>
 
         <div class="panel reveal">
           <p class="contact__intro">Une opportunité, une question, un projet&nbsp;? Laissez-moi un message, je réponds rapidement.</p>
 
           <form class="form" id="contact-form" action="https://formspree.io/f/xrpkyzbv" method="POST">
             <div class="form__row">
-              <label for="f-name"><span class="accent">&gt;</span> nom:</label>
+              <label for="f-name"><span class="t-cmd"><span class="accent">&gt;</span> nom:</span><span class="t-label">Nom</span></label>
               <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
             </div>
             <div class="form__row">
-              <label for="f-email"><span class="accent">&gt;</span> email:</label>
+              <label for="f-email"><span class="t-cmd"><span class="accent">&gt;</span> email:</span><span class="t-label">E-mail</span></label>
               <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150">
             </div>
             <div class="form__row">
-              <label for="f-message"><span class="accent">&gt;</span> message:</label>
+              <label for="f-message"><span class="t-cmd"><span class="accent">&gt;</span> message:</span><span class="t-label">Message</span></label>
               <textarea id="f-message" name="message" rows="5" required maxlength="3000"></textarea>
             </div>
 
@@ -384,7 +429,7 @@
             <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
             <input type="hidden" name="_subject" value="Nouveau message depuis le site CV">
 
-            <button class="btn btn--primary" type="submit">[ envoyer ]</button>
+            <button class="btn btn--primary" type="submit"><span class="t-cmd">[ envoyer ]</span><span class="t-label">Envoyer</span></button>
             <p class="form__status" role="status" aria-live="polite"></p>
           </form>
 
@@ -396,13 +441,13 @@
 
   <footer class="footer">
     <div class="container">
-      <p><span class="dim">$</span> echo "© <span id="year">2026</span> Nedhir Merzoug · fait main en HTML/CSS/JS · hébergé sur GitHub Pages"</p>
+      <p><span class="t-cmd"><span class="dim">$</span> echo "</span>© <span id="year">2026</span> Nedhir Merzoug · fait main en HTML/CSS/JS · hébergé sur GitHub Pages<span class="t-cmd">"</span></p>
     </div>
   </footer>
 
-  <!-- Scripts : "defer" = exécutés après le chargement du HTML, sans le bloquer -->
-  <script src="js/matrix.js" defer></script>
-  <script src="js/typewriter.js" defer></script>
+  <!-- Script commun ("defer" = exécuté après le chargement du HTML, sans le bloquer).
+       Le script du thème actif est ajouté dans <head> par le chargeur de thème. -->
   <script src="js/main.js" defer></script>
+  <script src="js/boot.js" defer></script>
 </body>
 </html>

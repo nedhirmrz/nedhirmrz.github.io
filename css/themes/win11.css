@@ -1,0 +1,542 @@
+/* ==========================================================================
+   Thème WINDOWS 11 — inspiré de Fluent Design (application Paramètres)
+   Recréé en CSS : aucun logo, fond d'écran, icône ni police propriétaire
+   copiés. Police : Segoe UI si l'ordinateur l'a, sinon Inter (libre, OFL).
+   Organisation :
+     0. Libellés, police, icônes, couleurs (clair / sombre)
+     1. Base
+     2. Mobile : barre du haut, navigation en bas, cartes
+     3. Accueil, À propos
+     4. Compétences en interrupteurs
+     5. Expériences en « Historique des mises à jour »
+     6. Certifications, Contact, pied de page
+     7. Ordinateur (≥ 900 px) : fenêtre, menu latéral, barre des tâches
+     8. Animations
+   ========================================================================== */
+
+/* ---------- 0. Libellés, police, icônes, couleurs ---------- */
+.t-cmd { display: none !important; }   /* versions "terminal" du thème Matrix */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --i-user: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='5.5' r='3'/><path d='M2.5 14c.6-2.8 2.8-4.3 5.5-4.3s4.9 1.5 5.5 4.3'/></svg>");
+  --i-grid: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='2' width='5' height='5' rx='1'/><rect x='9' y='2' width='5' height='5' rx='1'/><rect x='2' y='9' width='5' height='5' rx='1'/><rect x='9' y='9' width='5' height='5' rx='1'/></svg>");
+  --i-brief: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='4.5' width='12' height='9' rx='1.5'/><path d='M5.5 4.5v-1A1.5 1.5 0 0 1 7 2h2a1.5 1.5 0 0 1 1.5 1.5v1M2 8.5h12'/></svg>");
+  --i-badge: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='6' r='4'/><path d='m5.5 9.2-1 4.8L8 12.3l3.5 1.7-1-4.8'/></svg>");
+  --i-mail: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3.5' width='12' height='9' rx='1.5'/><path d='m2.5 4.5 5.5 4 5.5-4'/></svg>");
+  --i-link: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5V13a.5.5 0 0 1-.5.5h-8A.5.5 0 0 1 3 13V5a.5.5 0 0 1 .5-.5H7'/></svg>");
+  --i-cloud: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 12.5a3 3 0 0 1-.3-6 4 4 0 0 1 7.6-.8 3.4 3.4 0 0 1-.3 6.8z'/></svg>");
+  --i-shield: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 1.8 13 3.6v4.1c0 3-2.1 5.5-5 6.5-2.9-1-5-3.5-5-6.5V3.6z'/><path d='m5.8 8 1.6 1.6L10.4 6.6'/></svg>");
+  --i-server: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='2.5' y='2.5' width='11' height='4.5' rx='1'/><rect x='2.5' y='9' width='11' height='4.5' rx='1'/><path d='M5 4.75h.01M5 11.25h.01'/></svg>");
+  --i-net: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='3.5' r='1.8'/><circle cx='3.5' cy='12.5' r='1.8'/><circle cx='12.5' cy='12.5' r='1.8'/><path d='M8 5.3v3.2M8 8.5 4.6 11M8 8.5l3.4 2.5'/></svg>");
+  --i-term: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='1.5' y='2.5' width='13' height='11' rx='1.5'/><path d='m4.5 6.5 2 1.8-2 1.8M8 10.5h3.5'/></svg>");
+  --i-people: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='6' cy='5.5' r='2.5'/><path d='M1.8 13.5c.5-2.4 2.1-3.7 4.2-3.7s3.7 1.3 4.2 3.7'/><circle cx='11.5' cy='6' r='2'/><path d='M11 9.8c1.7 0 3 1.1 3.3 3.2'/></svg>");
+  --i-sync: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M13 7.5A5 5 0 0 0 4 4.5L2.5 6M3 8.5a5 5 0 0 0 9 3l1.5-1.5M2.5 3v3h3M13.5 13v-3h-3'/></svg>");
+  --i-check: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='m3.5 8.5 3 3 6-7'/></svg>");
+  --i-spark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2'/></svg>");
+  --i-monitor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='1.5' y='2.5' width='13' height='8.5' rx='1.2'/><path d='M5.5 13.5h5M8 11v2.5'/></svg>");
+  --i-send: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 8 13.5 2.5 11 13.5 8 9zM8 9l5.5-6.5'/></svg>");
+  --i-search: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='7' cy='7' r='4.5'/><path d='m10.5 10.5 3 3'/></svg>");
+  --i-folder: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.5 1.5h4.5A1.5 1.5 0 0 1 14 6v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12z'/></svg>");
+  --i-globe: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='8' r='6'/><path d='M2 8h12M8 2c1.8 1.7 2.6 3.7 2.6 6S9.8 12.3 8 14M8 2C6.2 3.7 5.4 5.7 5.4 8S6.2 12.3 8 14'/></svg>");
+  --i-wifi: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M1.8 6.2a9 9 0 0 1 12.4 0M4 8.6a5.8 5.8 0 0 1 8 0M6.2 11a2.6 2.6 0 0 1 3.6 0'/><circle cx='8' cy='13' r='.6'/></svg>");
+  --i-vol: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 6h2.5L8.5 3v10L5 10H2.5zM11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4'/></svg>");
+  --i-bat: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='1.5' y='5' width='11.5' height='6' rx='1.2'/><path d='M14.5 7v2M3.5 7h6v2h-6z'/></svg>");
+  --i-min: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 8h9'/></svg>");
+  --i-max: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='3.5' width='9' height='9' rx='1.5'/></svg>");
+  --i-close: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='m4 4 8 8M12 4l-8 8'/></svg>");
+
+  --font: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  --wallpaper:
+    radial-gradient(ellipse 50% 60% at 62% 58%, rgba(120, 190, 255, 0.95), transparent 60%),
+    radial-gradient(ellipse 40% 45% at 40% 66%, rgba(40, 110, 230, 0.9), transparent 62%),
+    radial-gradient(ellipse 70% 70% at 50% 60%, #1a4fb8, transparent 75%),
+    linear-gradient(160deg, #a9c8f0 0%, #5f8fd8 45%, #1c3f8f 100%);
+  --bg: #f3f3f3;                         /* fond de l'application (Mica) */
+  --mica: rgba(243, 243, 243, 0.96);
+  --card: rgba(255, 255, 255, 0.72);
+  --card-hover: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(0, 0, 0, 0.06);
+  --subtle: rgba(0, 0, 0, 0.055);        /* survol, élément sélectionné */
+  --text: #1b1b1b;
+  --text-2: #5f5f5f;
+  --accent: #0067c0;
+  --on-accent: #fff;
+  --ok: #0f7b0f;
+  --stroke-ctrl: #868686;
+  --input-bg: #fbfbfb;
+  --bar: rgba(238, 238, 238, 0.86);     /* barre des tâches */
+  --icon-bg: #e6f0fa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wallpaper:
+      radial-gradient(ellipse 50% 60% at 62% 58%, rgba(60, 130, 230, 0.75), transparent 60%),
+      radial-gradient(ellipse 40% 45% at 40% 66%, rgba(20, 60, 160, 0.85), transparent 62%),
+      linear-gradient(160deg, #1b2a48 0%, #0e1830 55%, #060b18 100%);
+    --bg: #202020;
+    --mica: rgba(32, 32, 32, 0.96);
+    --card: rgba(255, 255, 255, 0.05);
+    --card-hover: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.07);
+    --subtle: rgba(255, 255, 255, 0.06);
+    --text: #fff;
+    --text-2: #c5c5c5;
+    --accent: #4cc2ff;
+    --on-accent: #000;
+    --ok: #6ccb5f;
+    --stroke-ctrl: #9a9a9a;
+    --input-bg: rgba(255, 255, 255, 0.06);
+    --bar: rgba(32, 32, 32, 0.86);
+    --icon-bg: rgba(76, 194, 255, 0.15);
+  }
+}
+
+/* Icône en masque : prend la couleur du texte (currentColor) */
+.nav__menu a::before,
+.os-toggle::before,
+.fx-toggle::before,
+.card__title::before,
+.badge::before,
+.btn::before,
+.w11-ico {
+  content: "";
+  flex: none;
+  width: 16px; height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--i) center / contain no-repeat;
+          mask: var(--i) center / contain no-repeat;
+}
+
+/* ---------- 1. Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+  color-scheme: light dark;
+}
+body {
+  margin: 0;
+  font: 14px/1.45 var(--font);
+  color: var(--text);
+  background: var(--bg);
+}
+a { color: var(--accent); }
+strong { font-weight: 600; }
+.accent { color: var(--accent); }
+.dim { color: var(--text-2); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 4px; }
+
+/* Éléments du thème Matrix, inutiles ici */
+#matrix, .term-window, .nav__toggle, .cursor, .legend, .hero__stack .accent { display: none !important; }
+
+.container { padding: 0 14px; }
+.section { padding: 18px 0 8px; }
+.section__title { margin: 0 0 12px; font-size: 20px; font-weight: 600; }
+
+.card, .panel, .badge, .timeline, .form {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+.panel { padding: 16px 18px; }
+.panel p { margin: 0 0 0.9em; }
+.panel p:last-child { margin-bottom: 0; }
+
+/* Boutons Fluent : standard et accent */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 32px; padding: 5px 16px;
+  font: inherit; font-size: 14px; text-decoration: none;
+  color: var(--text);
+  background: var(--card-hover);
+  border: 1px solid var(--card-border);
+  border-bottom-color: rgba(0, 0, 0, 0.16);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn:hover { background: var(--card); }
+.btn--primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn--primary:hover { background: var(--accent); filter: brightness(1.08); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.hero__cta .btn--primary::before { --i: var(--i-link); }
+.hero__cta .btn:not(.btn--primary)::before { --i: var(--i-mail); }
+.form .btn::before { --i: var(--i-send); }
+.btn::before { width: 15px; height: 15px; }
+
+/* Lien d'évitement : fixé à l'écran, car body devient une fenêtre positionnée sur desktop */
+.skip-link { position: fixed; }
+/* L'interrupteur remplace « : on/off » */
+.fx-toggle .t-sep { display: none; }
+
+/* ---------- 2. Mobile : barre du haut, navigation en bas ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--mica);
+  border-bottom: 1px solid var(--card-border);
+}
+.nav { display: flex; align-items: center; height: 56px; }
+
+/* Nom + avatar */
+.nav__brand {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px;
+}
+.nav__brand::before {
+  content: ""; width: 32px; height: 32px; border-radius: 50%; flex: none;
+  background: url("../../assets/avatar.jpg") center / cover;
+}
+
+/* Liens : barre de navigation fixée en bas de l'écran */
+.nav__menu {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; margin: 0; padding: 4px 4px calc(6px + env(safe-area-inset-bottom));
+  list-style: none;
+  background: var(--mica);
+  border-top: 1px solid var(--card-border);
+}
+/* Le flou Mica est posé sur un calque ::after : un backdrop-filter sur
+   l'élément lui-même piégerait ses enfants position:fixed (barre du bas,
+   boutons Système et Animations). */
+.site-header::after,
+.nav__menu::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  pointer-events: none;
+}
+.nav__menu li { flex: 1; min-width: 0; }
+.nav__menu a {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 6px 0; border-radius: 6px;
+  font-size: 10px; letter-spacing: -0.1px; color: var(--text-2); text-decoration: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav__menu a::before { width: 20px; height: 20px; }
+.nav__menu a.is-active { color: var(--accent); font-weight: 600; }
+.nav__menu a[href="#about"]   { --i: var(--i-user); }
+.nav__menu a[href="#skills"]  { --i: var(--i-grid); }
+.nav__menu a[href="#xp"]      { --i: var(--i-brief); }
+.nav__menu a[href="#certs"]   { --i: var(--i-badge); }
+.nav__menu a[href="#contact"] { --i: var(--i-mail); }
+
+/* Boutons Système et Animations : en haut à droite sur mobile */
+.nav__menu li:has(.os-toggle),
+.nav__menu li:has(.fx-toggle) { position: fixed; top: 12px; flex: none; }
+.nav__menu li:has(.os-toggle) { right: 90px; }   /* largeur du bouton Animations (70 px) + marges */
+.nav__menu li:has(.fx-toggle) { right: 12px; }
+
+.os-toggle,
+.fx-toggle {
+  display: inline-flex; align-items: center; gap: 0;
+  height: 32px; padding: 0 10px;
+  font: inherit; font-size: 13px; color: var(--text);
+  background: var(--card-hover); border: 1px solid var(--card-border); border-radius: 4px;
+  cursor: pointer;
+}
+.os-toggle::before { --i: var(--i-monitor); margin-right: 6px; }
+.os-toggle .t-label { display: none; }        /* "Système :" masqué sur mobile */
+
+/* Animations : interrupteur ; le texte reste lu par les lecteurs d'écran */
+.fx-toggle { font-size: 0; gap: 0; padding: 0 8px; }
+.fx-toggle::before { --i: var(--i-spark); margin-right: 6px; }
+.fx-toggle::after {
+  content: ""; width: 30px; height: 16px; border-radius: 8px; flex: none;
+  background: radial-gradient(circle at 23px 8px, var(--on-accent) 5px, transparent 5.5px), var(--accent);
+}
+.fx-toggle[aria-pressed="false"]::after {
+  background: radial-gradient(circle at 8px 8px, var(--text-2) 4.5px, transparent 5px);
+  box-shadow: inset 0 0 0 1px var(--stroke-ctrl);
+}
+
+main { padding-bottom: 76px; }
+
+/* ---------- 3. Accueil, À propos ---------- */
+.hero { padding: 16px 0 4px; }
+.hero__inner {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  margin: 0 14px; padding: 22px 18px;
+  background: linear-gradient(160deg, var(--card-hover) 50%, rgba(120, 180, 255, 0.22));
+  border: 1px solid var(--card-border); border-radius: 8px;
+}
+.hero__photo { margin: 0 0 12px; }
+.hero__avatar {
+  display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 0 3px var(--bg), 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.hero__name { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.25; }
+.hero__title { margin: 2px 0 8px; font-size: 14px; color: var(--text-2); }
+.hero__title .accent { color: inherit; }
+.hero__pitch { margin: 0 0 8px; font-size: 13.5px; color: var(--text-2); max-width: 60ch; }
+.hero__stack { list-style: none; margin: 0 0 14px; padding: 0; font-size: 12.5px; color: var(--text-2); }
+.hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* ---------- 4. Compétences : chaque compétence est un interrupteur ---------- */
+.skills { display: grid; gap: 10px; }
+.card { padding: 0; overflow: hidden; }
+.card__title {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0; padding: 12px 16px;
+  font-size: 14px; font-weight: 600;
+}
+.card__title::before { width: 20px; height: 20px; color: var(--accent); }
+.skills .card:nth-child(1) .card__title { --i: var(--i-cloud); }
+.skills .card:nth-child(2) .card__title { --i: var(--i-shield); }
+.skills .card:nth-child(3) .card__title { --i: var(--i-server); }
+.skills .card:nth-child(4) .card__title { --i: var(--i-net); }
+.skills .card:nth-child(5) .card__title { --i: var(--i-term); }
+.skills .card:nth-child(6) .card__title { --i: var(--i-people); }
+
+.tags { list-style: none; margin: 0; padding: 0; }
+.tag {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 42px; padding: 6px 16px 6px 48px;
+  border-top: 1px solid var(--card-border);
+  font-size: 13.5px;
+}
+/* Statut écrit + interrupteur dessiné : activé = en production */
+.tag::before {
+  content: "En production"; order: 2; margin-left: auto;
+  font-size: 12px; color: var(--text-2); white-space: nowrap;
+}
+.tag::after {
+  content: ""; order: 3; flex: none; width: 40px; height: 20px; border-radius: 10px;
+  background: radial-gradient(circle at 30px 10px, var(--on-accent) 6px, transparent 6.5px), var(--accent);
+}
+.tag--learn::before { content: "En apprentissage"; }
+.tag--learn::after {
+  background: radial-gradient(circle at 10px 10px, var(--text-2) 6px, transparent 6.5px);
+  box-shadow: inset 0 0 0 1px var(--stroke-ctrl);
+}
+
+/* ---------- 5. Expériences : « Historique des mises à jour » ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.commit {
+  position: relative;
+  padding: 14px 16px 14px 56px;
+  border-top: 1px solid var(--card-border);
+}
+.commit:first-child { border-top: 0; }
+/* Pastille ronde + icône : synchronisation (en cours) ou coche (terminé) */
+.commit::before {
+  content: ""; position: absolute; left: 16px; top: 15px;
+  width: 28px; height: 28px; border-radius: 50%; background: var(--icon-bg);
+}
+.commit::after {
+  content: ""; position: absolute; left: 22px; top: 21px; width: 16px; height: 16px;
+  background: var(--accent);
+  -webkit-mask: var(--i-check) center / contain no-repeat; mask: var(--i-check) center / contain no-repeat;
+}
+.commit[data-status="current"]::after { -webkit-mask-image: var(--i-sync); mask-image: var(--i-sync); }
+.commit__role { margin: 0; font-size: 14px; font-weight: 600; }
+.commit__company { margin: 0; font-size: 12.5px; color: var(--text-2); }
+.commit__company .dim { color: inherit; }
+.commit__date { margin: 2px 0 0; font-size: 12px; color: var(--ok); }
+.commit__date::before { content: "Installée avec succès · "; }
+.commit[data-status="current"] .commit__date { color: var(--accent); }
+.commit[data-status="current"] .commit__date::before { content: "En cours · "; }
+.commit__tasks { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-2); }
+.commit__tasks li { margin-bottom: 3px; }
+
+/* ---------- 6. Certifications, Contact, pied de page ---------- */
+.certs { display: grid; gap: 10px; }
+.badge {
+  display: grid; grid-template-columns: 20px 1fr; column-gap: 14px; align-items: center;
+  padding: 14px 16px;
+}
+.badge::before { --i: var(--i-badge); width: 20px; height: 20px; grid-row: 1 / 4; color: var(--accent); }
+.badge__code {
+  justify-self: start; margin: 0 0 4px; padding: 1px 8px;
+  font-size: 11.5px; font-weight: 600; color: var(--text-2);
+  border: 1px solid var(--card-border); border-radius: 10px;
+}
+.badge--cert .badge__code { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.badge__title { margin: 0; font-size: 14px; font-weight: 600; }
+.badge__org { margin: 0; font-size: 12.5px; color: var(--text-2); }
+
+.contact__intro { margin: 0 0 14px; }
+.form { padding: 0; border: 0; background: none; }
+.form__row { margin-bottom: 12px; }
+.form label { display: block; margin: 0 0 4px 2px; font-size: 13px; }
+.form input,
+.form textarea {
+  width: 100%; padding: 6px 10px;
+  font: inherit; font-size: 16px; color: var(--text);   /* 16 px : pas de zoom sur iPhone */
+  background: var(--input-bg);
+  border: 1px solid var(--card-border); border-bottom: 1px solid var(--stroke-ctrl);
+  border-radius: 4px;
+}
+.form textarea { min-height: 110px; resize: vertical; }
+.form input:focus,
+.form textarea:focus { outline: none; border-bottom: 2px solid var(--accent); padding-bottom: 5px; }
+.form__status { min-height: 1.45em; margin: 10px 0 0; font-size: 13px; }
+.form__status.is-ok { color: var(--ok); }
+.form__status.is-error { color: #c42b1c; }
+.contact__alt { margin: 14px 0 0; color: var(--text-2); font-size: 13px; }
+
+.footer { padding: 18px 14px 90px; font-size: 12px; color: var(--text-2); text-align: center; }
+.footer p { margin: 0; }
+
+/* Décor injecté par js/themes/win11.js : invisible sur mobile */
+.w11-titlebar, .w11-taskbar { display: none; }
+
+/* ---------- Tablette ---------- */
+@media (min-width: 640px) {
+  .container { padding: 0 24px; }
+  .hero__inner { margin: 0 24px; }
+  .skills, .certs { grid-template-columns: repeat(2, 1fr); align-items: start; }
+}
+
+/* ---------- 7. Ordinateur : fenêtre, menu latéral, barre des tâches ---------- */
+@media (min-width: 900px) {
+  html { background: var(--wallpaper) fixed; min-height: 100%; }
+
+  /* La page devient une fenêtre posée sur le bureau. Pas de backdrop-filter
+     ici : il casserait le positionnement fixe de la barre des tâches. */
+  body {
+    position: fixed; top: 28px; bottom: 76px; left: 0; right: 0;
+    width: min(1240px, calc(100% - 64px)); margin: 0 auto;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-rows: 40px minmax(0, 1fr) auto;
+    background: var(--mica);
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 32px 64px rgba(0, 0, 0, 0.28), 0 2px 21px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+  }
+
+  /* Barre de titre */
+  .w11-titlebar {
+    grid-column: 1 / -1; grid-row: 1;
+    display: flex; align-items: center; gap: 12px; padding-left: 14px;
+    font-size: 12px; user-select: none;
+  }
+  .w11-titlebar__app {
+    width: 16px; height: 16px; border-radius: 4px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #0067c0, #4cc2ff); color: #fff; font: 700 9px/1 var(--font);
+  }
+  .w11-titlebar__caps { margin-left: auto; display: flex; }
+  .w11-titlebar__caps span { width: 46px; height: 40px; display: grid; place-items: center; }
+  .w11-titlebar__caps .w11-ico { width: 14px; height: 14px; }
+
+  /* Menu latéral */
+  .site-header {
+    grid-column: 1; grid-row: 2 / 4;
+    position: static; overflow-y: auto;
+    background: none; border: 0;
+  }
+  .site-header::after, .nav__menu::after { content: none; }
+  .nav { display: block; height: auto; padding: 4px 12px 16px; }
+  .nav__brand { gap: 14px; padding: 12px 8px 18px; font-size: 14px; }
+  .nav__brand::before { width: 64px; height: 64px; }
+  .nav__brand .t-label::after {
+    content: "Administrateur M365"; display: block; font-weight: 400; font-size: 12px; color: var(--text-2);
+  }
+  .nav__menu {
+    position: static; display: block; padding: 0;
+    background: none; border: 0; backdrop-filter: none;
+  }
+  .nav__menu a {
+    position: relative; flex-direction: row; gap: 14px;
+    height: 36px; padding: 0 12px; margin-bottom: 2px;
+    font-size: 14px; letter-spacing: 0; color: var(--text);
+  }
+  .nav__menu a::before { width: 16px; height: 16px; }
+  .nav__menu a:hover { background: var(--subtle); }
+  .nav__menu a.is-active { background: var(--subtle); color: var(--text); font-weight: 400; }
+  .nav__menu a.is-active::after {
+    content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 2px;
+    background: var(--accent);
+  }
+  .nav__menu li:has(.os-toggle),
+  .nav__menu li:has(.fx-toggle) { position: static; margin-top: 6px; }
+  .nav__menu li:has(.os-toggle) { margin-top: 18px; }
+  .os-toggle, .fx-toggle { width: 100%; height: 36px; padding: 0 12px; }
+  .os-toggle::before { margin-right: 14px; }
+  .os-toggle .t-label { display: inline; white-space: pre; }
+  .fx-toggle { justify-content: flex-start; }
+  .fx-toggle::before { margin-right: 14px; }
+  .fx-toggle::after { margin-left: auto; }
+  .fx-toggle .t-label { font-size: 14px; }
+  .fx-toggle .fx-toggle__state { display: none; }   /* l'interrupteur montre l'état */
+
+  /* Contenu : défile à l'intérieur de la fenêtre */
+  main {
+    grid-column: 2; grid-row: 2;
+    overflow-y: auto; padding: 6px 28px 24px 8px;
+    scroll-padding-top: 12px;
+  }
+  .container { max-width: none; padding: 0; }
+  .section { padding: 22px 0 6px; }
+
+  /* Titre de page « Accueil » au-dessus de la carte de profil */
+  .hero { padding: 0; }
+  .hero::before { content: "Accueil"; display: block; margin: 4px 0 18px; font-size: 28px; font-weight: 600; }
+  .hero__inner {
+    flex-direction: row; align-items: center; gap: 22px; text-align: left;
+    margin: 0; padding: 22px 24px;
+    background: linear-gradient(100deg, var(--card-hover) 55%, rgba(120, 180, 255, 0.25));
+  }
+  .hero__photo { margin: 0; align-self: center; }
+  .hero__cta { justify-content: flex-start; }
+
+  .skills { grid-template-columns: repeat(2, 1fr); }
+  .footer { grid-column: 2; grid-row: 3; padding: 8px 28px 10px 8px; text-align: left; }
+
+  /* Barre des tâches */
+  .w11-taskbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    height: 48px;
+    background: var(--bar); backdrop-filter: blur(20px);
+    border-top: 1px solid var(--card-border);
+    font-size: 12px;
+  }
+  .w11-taskbar__item {
+    position: relative; width: 40px; height: 40px; border-radius: 4px;
+    display: grid; place-items: center;
+    color: var(--text); background: none; border: 0; padding: 0;
+  }
+  .w11-taskbar__item .w11-ico { width: 20px; height: 20px; }
+  button.w11-taskbar__item { cursor: pointer; }
+  button.w11-taskbar__item:hover { background: var(--subtle); }
+  .w11-taskbar__item.is-open::after,
+  .w11-taskbar__item.is-active::after {
+    content: ""; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+    width: 6px; height: 3px; border-radius: 2px; background: var(--text-2);
+  }
+  .w11-taskbar__item.is-active { background: var(--subtle); }
+  .w11-taskbar__item.is-active::after { width: 16px; background: var(--accent); }
+  /* Bouton Démarrer : quatre carrés bleus (dessin libre, pas le logo officiel) */
+  .w11-start {
+    width: 20px; height: 20px; border-radius: 3px;
+    background:
+      linear-gradient(135deg, #3aa0f3, #0063d1) 0 0 / 9px 9px no-repeat,
+      linear-gradient(135deg, #3aa0f3, #0063d1) 11px 0 / 9px 9px no-repeat,
+      linear-gradient(135deg, #3aa0f3, #0063d1) 0 11px / 9px 9px no-repeat,
+      linear-gradient(135deg, #3aa0f3, #0063d1) 11px 11px / 9px 9px no-repeat;
+  }
+  .w11-appicon {
+    width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #0067c0, #4cc2ff); color: #fff; font: 700 12px/1 var(--font);
+  }
+  .w11-tray {
+    position: absolute; right: 12px; display: flex; align-items: center; gap: 12px; color: var(--text);
+  }
+  .w11-tray .w11-ico { width: 15px; height: 15px; }
+  .w11-clock { text-align: right; line-height: 1.35; font-variant-numeric: tabular-nums; }
+}
+
+@media (min-width: 1200px) {
+  .certs { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- 8. Animations (Fluent : apparitions douces) ---------- */
+.fx-on .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.4s ease, transform 0.4s ease; }
+.fx-on .reveal.is-visible { opacity: 1; transform: none; }
+.fx-on .btn, .fx-on .nav__menu a { transition: background 0.15s, filter 0.15s; }
