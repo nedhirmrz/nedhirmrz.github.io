@@ -4,4 +4,14 @@ Allow: /
 # Maquette de travail : inutile dans les résultats de recherche
 Disallow: /docs/
 
+# Google (recherche web et Google Images) : mêmes règles, et mes photos
+# ne doivent pas être explorées.
+# Attention : un robot n'applique que le groupe le plus précis qui le
+# concerne, d'où la répétition de /docs/ ici.
+User-agent: Googlebot
+User-agent: Googlebot-Image
+Disallow: /docs/
+Disallow: /assets/avatar.jpg
+Disallow: /assets/portrait-neo.jpg
+
 Sitemap: https://nedhirmrz.github.io/sitemap.xml
