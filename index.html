@@ -5,18 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- ============================================================
-       SEO : titre, description, URL canonique
+       PAGE TEMPORAIRE « TRAVAUX EN COURS »
+       Le site complet est en cours de refonte. L'ancienne version
+       (thèmes Matrix, Windows 11, Linux, XP) reste dans l'historique
+       git et dans les dossiers css/, js/ et assets/.
        ============================================================ -->
+
+  <!-- SEO : titre, description, URL canonique -->
   <title>Nedhir Merzoug — Administrateur Microsoft 365 & Support IT</title>
-  <meta name="description" content="CV en ligne de Nedhir Merzoug : administrateur Microsoft 365 (Entra ID, Intune, Exchange Online) et support IT à Paris, en évolution vers ingénieur systèmes & réseaux puis DevOps / Kubernetes.">
+  <meta name="description" content="Nedhir Merzoug, administrateur Microsoft 365 et support IT à Paris. Nouveau site en cours de construction : retrouvez-moi sur LinkedIn en attendant.">
   <meta name="author" content="Nedhir Merzoug">
   <link rel="canonical" href="https://nedhirmrz.github.io/">
   <!-- Validation de propriété Google Search Console (ne pas supprimer) -->
   <meta name="google-site-verification" content="e7sUuS-zwNYWyMj3mxbvm7IT6vKgcSLBwS4ChpjT2p4">
   <meta name="theme-color" content="#0a0e0a">
 
-  <!-- Données structurées (schema.org) : aident Google à comprendre
-       que la page présente une personne et son métier -->
+  <!-- Données structurées (schema.org) : la page présente une personne -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,446 +30,157 @@
     "jobTitle": "Administrateur Microsoft 365 & Support IT",
     "url": "https://nedhirmrz.github.io/",
     "sameAs": ["https://www.linkedin.com/in/nedhir01"],
-    "address": { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" },
-    "knowsAbout": ["Microsoft 365", "Entra ID", "Intune", "Exchange Online", "Microsoft Defender", "Windows Server", "Active Directory", "Linux", "Réseaux", "PowerShell", "Kubernetes"]
+    "address": { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" }
   }
   </script>
 
-  <!-- ============================================================
-       Open Graph : aperçu lors du partage sur LinkedIn
-       (LinkedIn exige une URL d'image ABSOLUE)
-       ============================================================ -->
+  <!-- Open Graph : aperçu lors du partage sur LinkedIn (image sans photo) -->
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://nedhirmrz.github.io/">
   <meta property="og:title" content="Nedhir Merzoug — Administrateur Microsoft 365 & Support IT">
-  <meta property="og:description" content="Microsoft 365 · Entra ID · Intune · Exchange Online. En route vers Systèmes & Réseaux, puis DevOps / Kubernetes.">
+  <meta property="og:description" content="Nouveau site en cours de construction. Microsoft 365 · Entra ID · Intune · Exchange Online.">
   <meta property="og:image" content="https://nedhirmrz.github.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Nedhir Merzoug — terminal : whoami">
-  <meta property="profile:first_name" content="Nedhir">
-  <meta property="profile:last_name" content="Merzoug">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Favicon -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-  <!-- Styles communs à tous les thèmes -->
-  <link rel="stylesheet" href="css/base.css">
+  <style>
+    /* Police libre (licence OFL), déjà présente dans assets/fonts */
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-700.woff2") format("woff2");
+      font-weight: 700; font-display: swap;
+    }
 
-  <!-- ============================================================
-       CHOIX DU THÈME, AVANT l'affichage (évite un flash).
-       - Thème : ?theme= dans l'URL > choix mémorisé > Matrix.
-       - Animations : bouton [fx] mémorisé > réglage prefers-reduced-motion.
-       Seule la feuille de style (et le script) du thème actif est chargée.
-       La liste des thèmes est dans window.SITE_THEMES : pour en ajouter
-       un, l'ajouter ici et créer css/themes/<id>.css + js/themes/<id>.js.
-       ============================================================ -->
-  <script>
-    (function () {
-      var THEMES = ['matrix', 'win11', 'linux', 'xp'];   // thèmes disponibles (le premier = défaut)
-      var root = document.documentElement;
-      var store = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    :root {
+      --bg: #0a0e0a;
+      --panel: #0f150f;
+      --green: #39ff6a;
+      --text: #d6f5dc;
+      --dim: #8fb396;
+      --border: rgba(57, 255, 106, 0.28);
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      display: grid; place-items: center;
+      min-height: 100vh; padding: 24px 16px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(57, 255, 106, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.6 "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+    main { width: 100%; max-width: 640px; }
 
-      var param = new URLSearchParams(location.search).get('theme');
-      var saved = store('theme');
-      var theme = THEMES.indexOf(param) !== -1 ? param
-                : THEMES.indexOf(saved) !== -1 ? saved
-                : 'matrix';
+    /* Image d'accueil centrée (optionnelle) :
+       <figure class="hero-img"><img src="assets/accueil.jpg" alt="…"></figure> */
+    .hero-img { margin: 0 auto 20px; text-align: center; }
+    .hero-img img {
+      display: block; margin: 0 auto;
+      width: 100%; max-width: 260px; height: auto;
+      box-shadow: 0 0 30px rgba(57, 255, 106, 0.18);
+      border: 1px solid var(--border); border-radius: 10px;
+    }
 
-      var fx = store('fx');
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var on = fx ? fx === 'on' : !reduce;
+    /* Fenêtre de terminal */
+    .term {
+      background: var(--panel);
+      border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: 0 0 40px rgba(57, 255, 106, 0.08);
+      overflow: hidden;
+    }
+    .term__bar {
+      display: flex; align-items: center; gap: 7px;
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      color: var(--dim); font-size: 12.5px;
+    }
+    .term__bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+    .term__bar i:nth-child(2) { background: #febc2e; }
+    .term__bar i:nth-child(3) { background: #28c840; margin-right: 8px; }
+    .term__body { padding: 22px 22px 26px; text-align: center; }
 
-      root.setAttribute('data-theme', theme);
-      root.classList.add('js', on ? 'fx-on' : 'fx-off');
+    .prompt { margin: 0 0 14px; color: var(--dim); font-size: 14px; }
+    .prompt b { color: var(--green); font-weight: 400; }
+    h1 {
+      margin: 0; font-size: clamp(28px, 7vw, 42px); line-height: 1.15;
+      color: #fff; text-shadow: 0 0 18px rgba(57, 255, 106, 0.35);
+    }
+    .title { margin: 6px 0 22px; color: var(--green); font-weight: 700; }
 
-      // Première visite : on masque la page le temps que l'écran de choix
-      // d'OS (js/boot.js) s'affiche ; filet de sécurité si le script échoue.
-      var first = THEMES.indexOf(param) === -1 && THEMES.indexOf(saved) === -1;
-      if (first) {
-        root.classList.add('os-intro');
-        setTimeout(function () { if (!window.SiteOS) root.classList.remove('os-intro'); }, 4000);
-      }
-      window.SITE_THEMES = THEMES;
+    /* Message de travaux */
+    .wip { margin: 0 0 8px; }
+    .wip strong { color: var(--green); }
+    .status { margin: 0 0 6px; color: var(--dim); font-size: 13.5px; }
 
-      // Écrites pendant l'analyse de la page : la feuille bloque l'affichage
-      // comme une balise <link> classique, donc aucun flash de page sans style.
-      if (theme === 'matrix') {
-        document.write('<link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>');
-      }
-      document.write('<link rel="stylesheet" id="theme-css" href="css/themes/' + theme + '.css">');
-      document.write('<script src="js/themes/' + theme + '.js" defer><\/script>');
-    })();
-  </script>
-  <!-- Sans JavaScript : thème Matrix, contenu complet (référencement) -->
-  <noscript><link rel="stylesheet" href="css/themes/matrix.css"></noscript>
+    /* Barre de progression décorative */
+    .bar {
+      height: 10px; margin: 0 auto 24px; max-width: 360px;
+      border: 1px solid var(--border); border-radius: 3px; overflow: hidden;
+    }
+    .bar span {
+      display: block; width: 35%; height: 100%;
+      background: repeating-linear-gradient(90deg, var(--green) 0 8px, transparent 8px 11px);
+    }
 
-  <!-- Données structurées (aide Google à comprendre qu'il s'agit d'un profil) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Nedhir Merzoug",
-    "alternateName": "Nadiroo",
-    "jobTitle": "Administrateur Microsoft 365 & Support IT",
-    "address": { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" },
-    "url": "https://nedhirmrz.github.io/",
-    "sameAs": ["https://www.linkedin.com/in/nedhir01"]
-  }
-  </script>
+    .btn {
+      display: inline-block; padding: 10px 18px;
+      border: 1px solid var(--green); border-radius: 4px;
+      color: var(--green); text-decoration: none; font-weight: 700;
+    }
+    .btn:hover { background: var(--green); color: var(--bg); }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    .cursor {
+      display: inline-block; width: 0.6em; height: 1.1em; margin-left: 6px;
+      vertical-align: -0.25em; background: var(--green);
+    }
+
+    footer { margin-top: 18px; text-align: center; color: var(--dim); font-size: 12.5px; }
+
+    /* Animations : uniquement si le système ne demande pas de les réduire */
+    @media (prefers-reduced-motion: no-preference) {
+      .cursor { animation: blink 1s steps(1) infinite; }
+      .bar span { animation: load 3.5s ease-in-out infinite alternate; }
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes load { from { width: 12%; } to { width: 68%; } }
+  </style>
 </head>
-
 <body>
-  <!-- Lien d'évitement pour la navigation au clavier -->
-  <a class="skip-link" href="#main">Aller au contenu</a>
+  <main>
+    <!-- Image d'accueil centrée : portrait Matrix (exploration interdite à Google dans robots.txt) -->
+    <figure class="hero-img">
+      <img src="assets/portrait-neo.jpg" width="640" height="640" fetchpriority="high"
+           alt="Portrait de Nedhir Merzoug façon Matrix, en vert, avec des lunettes de soleil">
+    </figure>
 
-  <!-- Pluie Matrix (décorative, ignorée par les lecteurs d'écran) -->
-  <canvas id="matrix" aria-hidden="true"></canvas>
+    <div class="term">
+      <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i>nadiroo@paris: ~</div>
+      <div class="term__body">
+        <p class="prompt" aria-hidden="true"><b>nadiroo@paris</b>:~$ ./deploy --v2</p>
+        <h1>Nedhir Merzoug</h1>
+        <p class="title">Administrateur Microsoft 365 &amp; Support IT</p>
 
-  <!-- ============================================================
-       MENU
-       ============================================================ -->
-  <header class="site-header">
-    <nav class="nav container" aria-label="Navigation principale">
-      <a class="nav__brand" href="#top"><span class="t-cmd">nadiroo<span class="accent">@</span>paris<span class="dim">:~$</span></span><span class="t-label">Nedhir Merzoug</span></a>
+        <p class="wip"><strong>Site en travaux.</strong> Une nouvelle version arrive bientôt.</p>
+        <p class="status" aria-hidden="true">[ build en cours… ]</p>
+        <div class="bar" aria-hidden="true"><span></span></div>
 
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-        <span class="sr-only">Ouvrir le menu</span>
-        <span class="nav__burger" aria-hidden="true"></span>
-      </button>
-
-      <ul class="nav__menu" id="nav-menu">
-        <li><a href="#about"><span class="t-cmd">~/about</span><span class="t-label">À propos</span></a></li>
-        <li><a href="#skills"><span class="t-cmd">~/skills</span><span class="t-label">Compétences</span></a></li>
-        <li><a href="#xp"><span class="t-cmd">~/xp</span><span class="t-label">Expériences</span></a></li>
-        <li><a href="#certs"><span class="t-cmd">~/certs</span><span class="t-label">Certifications</span></a></li>
-        <li><a href="#contact"><span class="t-cmd">~/contact</span><span class="t-label">Contact</span></a></li>
-        <li>
-          <!-- Ouvre l'écran de choix d'OS (js/boot.js) -->
-          <button class="os-toggle" type="button" aria-haspopup="dialog" title="Changer de système (thème du site)">
-            <span class="t-cmd">[os: </span><span class="t-label">Système : </span><span class="os-toggle__name">Matrix</span><span class="t-cmd"> ▾]</span>
-          </button>
-        </li>
-        <li>
-          <!-- Bouton pour couper / remettre les animations -->
-          <button class="fx-toggle" type="button" aria-pressed="true" title="Activer / désactiver les animations">
-            <span class="t-cmd">[fx: </span><span class="t-label">Animations<span class="t-sep"> :</span> </span><span class="fx-toggle__state">on</span><span class="t-cmd">]</span>
-          </button>
-        </li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="main">
-
-    <!-- ============================================================
-         1. ACCUEIL (hero)
-         ============================================================ -->
-    <section class="hero" id="top">
-      <div class="container hero__inner">
-        <!-- Portraits : chaque thème affiche l'un ou l'autre.
-             - assets/portrait-neo.jpg : version Matrix (fenêtre de terminal)
-             - assets/avatar.jpg       : photo couleur (Windows 11, Linux, XP),
-               chargée en différé, donc jamais téléchargée dans le thème Matrix -->
-        <figure class="hero__photo">
-          <div class="term-window">
-            <div class="term-window__bar" aria-hidden="true">
-              <i></i><i></i><i></i><span>neo.jpg</span>
-            </div>
-            <div class="term-window__img">
-              <img src="assets/portrait-neo.jpg" width="640" height="640" fetchpriority="high"
-                   alt="Portrait de Nedhir Merzoug façon Matrix, en caractères verts, avec des lunettes de soleil à la Neo">
-            </div>
-          </div>
-          <img class="hero__avatar" src="assets/avatar.jpg" width="192" height="192" loading="lazy"
-               alt="Photo de Nedhir Merzoug, souriant, avec des lunettes de soleil">
-        </figure>
-
-        <div class="hero__text">
-        <p class="prompt t-cmd"><span class="prompt__user">nadiroo@paris</span>:<span class="prompt__path">~</span>$ <span class="js-type" data-delay="300">whoami</span><span class="cursor" aria-hidden="true"></span></p>
-
-        <h1 class="hero__name glitch" data-text="Nedhir Merzoug">Nedhir Merzoug</h1>
-
-        <p class="hero__title">Administrateur Microsoft 365 <span class="accent">&amp;</span> Support IT</p>
-
-        <p class="hero__pitch">
-          J'administre et je sécurise des environnements Microsoft 365 hybrides au quotidien,
-          au service d'utilisateurs exigeants. Prochaine étape&nbsp;: l'infrastructure, le réseau
-          et l'automatisation.
-        </p>
-
-        <ul class="hero__stack" aria-label="Domaines">
-          <li><span class="accent">&gt;</span> Entra ID · Intune · Exchange Online · Defender</li>
-          <li><span class="t-cmd"><span class="accent">&gt;</span> next: Systèmes &amp; Réseaux <span class="dim">→</span> DevOps / Kubernetes</span><span class="t-label">Objectif : Systèmes &amp; Réseaux → DevOps / Kubernetes</span></li>
-        </ul>
-
-        <div class="hero__cta">
-          <a class="btn btn--primary" href="https://www.linkedin.com/in/nedhir01" target="_blank" rel="noopener"><span class="t-cmd">[ </span>LinkedIn<span class="t-cmd"> ]</span></a>
-          <a class="btn" href="#contact"><span class="t-cmd">[ ./contact ]</span><span class="t-label">Me contacter</span></a>
-        </div>
-        </div><!-- /.hero__text -->
+        <p class="wip">En attendant, retrouvez mon parcours sur LinkedIn&nbsp;:</p>
+        <a class="btn" href="https://www.linkedin.com/in/nedhir01" target="_blank" rel="noopener">LinkedIn ↗</a><span class="cursor" aria-hidden="true"></span>
       </div>
-    </section>
-
-    <!-- ============================================================
-         2. À PROPOS
-         ============================================================ -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <h2 class="section__title" id="about-title"><span class="t-label">À propos</span><span class="t-cmd"><span class="dim">$</span> <span class="js-type">cat about.md</span></span></h2>
-
-        <div class="panel reveal">
-          <p>
-            Je m'appelle <strong>Nedhir Merzoug</strong> (alias <span class="accent">Nadiroo</span>).
-            Depuis environ <strong>3 ans</strong>, j'assure le support informatique et l'administration
-            de systèmes sur des environnements hybrides&nbsp;: Microsoft 365 (Entra ID, Exchange Online,
-            Intune), Windows Server et Linux. Aujourd'hui, j'accompagne des utilisateurs VIP chez
-            IT Systèmes, là où la réactivité et la rigueur ne sont pas négociables.
-          </p>
-          <p>
-            Mon parcours n'est pas linéaire, et c'est une force&nbsp;: une licence scientifique m'a appris
-            la méthode et la démarche de diagnostic, puis huit années de web design en indépendant
-            m'ont donné le sens du client, du détail et une vraie aisance avec le web (DNS, hébergement,
-            HTML/CSS). En 2024, j'ai fait de ma passion pour l'informatique mon métier.
-          </p>
-          <p>
-            Mon objectif&nbsp;: évoluer vers un poste d'<strong>ingénieur systèmes &amp; réseaux</strong>,
-            puis vers le <strong>DevOps</strong> et l'orchestration de conteneurs avec
-            <strong>Kubernetes</strong>. J'avance pas à pas, en labo, en certification et sur le terrain.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         3. COMPÉTENCES
-         Légende : class="tag"           = pratiqué en production (●)
-                   class="tag tag--learn" = en apprentissage (○)
-         ============================================================ -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <h2 class="section__title" id="skills-title"><span class="t-label">Compétences</span><span class="t-cmd"><span class="dim">$</span> <span class="js-type">ls ~/skills/</span></span></h2>
-
-        <p class="legend"><span class="accent">●</span> en production &nbsp;&nbsp; <span class="dim">○</span> en apprentissage</p>
-
-        <div class="skills">
-          <article class="card reveal">
-            <h3 class="card__title"><span class="t-label">Microsoft 365</span><span class="t-cmd"><span class="dim">~/skills/</span>microsoft-365</span></h3>
-            <ul class="tags">
-              <li class="tag">Entra ID</li>
-              <li class="tag">Exchange Online</li>
-              <li class="tag">Intune</li>
-              <li class="tag">Teams</li>
-              <li class="tag">SharePoint / OneDrive</li>
-              <li class="tag">Licences &amp; comptes</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <h3 class="card__title"><span class="t-label">Sécurité</span><span class="t-cmd"><span class="dim">~/skills/</span>securite</span></h3>
-            <ul class="tags">
-              <li class="tag">Microsoft Defender</li>
-              <li class="tag">Microsoft Purview</li>
-              <li class="tag">MFA &amp; accès conditionnel</li>
-              <li class="tag">Conformité des appareils</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <h3 class="card__title"><span class="t-label">Systèmes</span><span class="t-cmd"><span class="dim">~/skills/</span>systemes</span></h3>
-            <ul class="tags">
-              <li class="tag">Windows 10 / 11</li>
-              <li class="tag">Windows Server</li>
-              <li class="tag">Active Directory</li>
-              <li class="tag">GPO</li>
-              <li class="tag">DNS / DHCP</li>
-              <li class="tag">Linux</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <h3 class="card__title"><span class="t-label">Réseau</span><span class="t-cmd"><span class="dim">~/skills/</span>reseau</span></h3>
-            <ul class="tags">
-              <li class="tag">TCP/IP</li>
-              <li class="tag">Wi-Fi</li>
-              <li class="tag">VPN</li>
-              <li class="tag tag--learn">VLAN &amp; routage</li>
-              <li class="tag tag--learn">Pare-feu</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <h3 class="card__title"><span class="t-label">Automatisation</span><span class="t-cmd"><span class="dim">~/skills/</span>automatisation</span></h3>
-            <ul class="tags">
-              <li class="tag">PowerShell</li>
-              <li class="tag tag--learn">Bash</li>
-              <li class="tag tag--learn">Git</li>
-              <li class="tag tag--learn">Docker</li>
-              <li class="tag tag--learn">Kubernetes</li>
-              <li class="tag tag--learn">CI/CD</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <h3 class="card__title"><span class="t-label">Support &amp; savoir-être</span><span class="t-cmd"><span class="dim">~/skills/</span>support-&amp;-soft-skills</span></h3>
-            <ul class="tags">
-              <li class="tag">Support VIP</li>
-              <li class="tag">Ticketing / ITSM</li>
-              <li class="tag">Diagnostic N1 / N2</li>
-              <li class="tag">Documentation</li>
-              <li class="tag">HTML / CSS</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         4. EXPÉRIENCES (timeline façon "git log")
-         Pour ajouter un poste : copier un bloc <li class="commit"> et le
-         placer EN HAUT de la liste (le plus récent en premier).
-         ============================================================ -->
-    <section class="section" id="xp" aria-labelledby="xp-title">
-      <div class="container">
-        <h2 class="section__title" id="xp-title"><span class="t-label">Expériences</span><span class="t-cmd"><span class="dim">$</span> <span class="js-type">git log --career</span></span></h2>
-
-        <ol class="timeline">
-          <!-- Poste actuel : data-status="current" ; postes terminés : data-status="done" -->
-          <li class="commit reveal" data-status="current">
-            <p class="commit__meta t-cmd"><span class="commit__hash">commit 7f3a9c2</span> <span class="commit__head">(HEAD -&gt; main)</span></p>
-            <h3 class="commit__role">Technicien support proximité VIP</h3>
-            <p class="commit__company">IT Systèmes <span class="dim">·</span> Grand Paris</p>
-            <p class="commit__date">sept. 2024 — aujourd'hui</p>
-            <ul class="commit__tasks">
-              <li>Support de proximité prioritaire pour des dirigeants et utilisateurs VIP (postes, mobiles, visioconférence).</li>
-              <li>Administration Microsoft 365&nbsp;: comptes et licences Entra ID, boîtes Exchange Online, accès Teams et SharePoint.</li>
-              <li>Gestion du parc avec Intune&nbsp;: enrôlement, conformité, déploiement d'applications.</li>
-              <li>Sécurité&nbsp;: suivi des alertes Microsoft Defender, application des règles Purview.</li>
-            </ul>
-          </li>
-
-          <li class="commit reveal" data-status="done">
-            <p class="commit__meta t-cmd"><span class="commit__hash">commit 4b81e06</span></p>
-            <h3 class="commit__role">Technicien assistance informatique</h3>
-            <p class="commit__company">Consort Group <span class="dim">·</span> Puteaux</p>
-            <p class="commit__date">2024</p>
-            <ul class="commit__tasks">
-              <li>Support utilisateurs N1 / N2 via un outil de ticketing, dans le respect des SLA.</li>
-              <li>Gestion des comptes et des droits Active Directory.</li>
-              <li>Préparation et déploiement de postes Windows.</li>
-              <li>Rédaction de procédures pour la base de connaissances.</li>
-            </ul>
-          </li>
-
-          <li class="commit reveal" data-status="done">
-            <p class="commit__meta t-cmd"><span class="commit__hash">commit 1c5d2fa</span></p>
-            <h3 class="commit__role">Designer Web indépendant</h3>
-            <p class="commit__company">Freelance <span class="dim">·</span> Paris</p>
-            <p class="commit__date">avr. 2015 — févr. 2023</p>
-            <ul class="commit__tasks">
-              <li>Conception de sites responsive pour des TPE et indépendants (HTML, CSS, JavaScript).</li>
-              <li>Gestion de projet de bout en bout&nbsp;: recueil du besoin, maquettes, mise en ligne.</li>
-              <li>Hébergement, noms de domaine, DNS et messageries professionnelles des clients.</li>
-            </ul>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         5. CERTIFICATIONS & FORMATIONS
-         ============================================================ -->
-    <section class="section" id="certs" aria-labelledby="certs-title">
-      <div class="container">
-        <h2 class="section__title" id="certs-title"><span class="t-label">Certifications et formations</span><span class="t-cmd"><span class="dim">$</span> <span class="js-type">ls ~/certs/ ~/formation/</span></span></h2>
-
-        <div class="certs">
-          <article class="badge badge--cert reveal">
-            <p class="badge__code">MS-900</p>
-            <h3 class="badge__title">Microsoft 365 Certified: Fundamentals</h3>
-            <p class="badge__org">Microsoft · 2025</p>
-          </article>
-
-          <article class="badge reveal">
-            <p class="badge__code">2024</p>
-            <h3 class="badge__title">Technicien support informatique</h3>
-            <p class="badge__org">CampusAJC</p>
-          </article>
-
-          <article class="badge reveal">
-            <p class="badge__code">FCC</p>
-            <h3 class="badge__title">Responsive Web Design</h3>
-            <p class="badge__org">freeCodeCamp</p>
-          </article>
-
-          <article class="badge reveal">
-            <p class="badge__code">2008</p>
-            <h3 class="badge__title">Licence Sciences et Technologies</h3>
-            <p class="badge__org">Université Paris Descartes</p>
-          </article>
-
-          <!-- Modèle pour une certification en préparation : décommenter et adapter
-          <article class="badge badge--pending reveal">
-            <p class="badge__code">AZ-104</p>
-            <h3 class="badge__title">Azure Administrator Associate</h3>
-            <p class="badge__org">en préparation…</p>
-          </article>
-          -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         6. CONTACT
-         Envoi via Formspree (endpoint ci-dessous). Pour changer de
-         formulaire, remplacer l'URL de l'attribut action.
-         ============================================================ -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <h2 class="section__title" id="contact-title"><span class="t-label">Contact</span><span class="t-cmd"><span class="dim">$</span> <span class="js-type">./contact.sh</span></span></h2>
-
-        <div class="panel reveal">
-          <p class="contact__intro">Une opportunité, une question, un projet&nbsp;? Laissez-moi un message, je réponds rapidement.</p>
-
-          <form class="form" id="contact-form" action="https://formspree.io/f/xrpkyzbv" method="POST">
-            <div class="form__row">
-              <label for="f-name"><span class="t-cmd"><span class="accent">&gt;</span> nom:</span><span class="t-label">Nom</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
-            </div>
-            <div class="form__row">
-              <label for="f-email"><span class="t-cmd"><span class="accent">&gt;</span> email:</span><span class="t-label">E-mail</span></label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150">
-            </div>
-            <div class="form__row">
-              <label for="f-message"><span class="t-cmd"><span class="accent">&gt;</span> message:</span><span class="t-label">Message</span></label>
-              <textarea id="f-message" name="message" rows="5" required maxlength="3000"></textarea>
-            </div>
-
-            <!-- Piège anti-spam : champ invisible que seuls les robots remplissent -->
-            <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <input type="hidden" name="_subject" value="Nouveau message depuis le site CV">
-
-            <button class="btn btn--primary" type="submit"><span class="t-cmd">[ envoyer ]</span><span class="t-label">Envoyer</span></button>
-            <p class="form__status" role="status" aria-live="polite"></p>
-          </form>
-
-          <p class="contact__alt">ou sur <a href="https://www.linkedin.com/in/nedhir01" target="_blank" rel="noopener">LinkedIn ↗</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p><span class="t-cmd"><span class="dim">$</span> echo "</span>© <span id="year">2026</span> Nedhir Merzoug · fait main en HTML/CSS/JS · hébergé sur GitHub Pages<span class="t-cmd">"</span></p>
     </div>
-  </footer>
-
-  <!-- Script commun ("defer" = exécuté après le chargement du HTML, sans le bloquer).
-       Le script du thème actif est ajouté dans <head> par le chargeur de thème. -->
-  <script src="js/main.js" defer></script>
-  <script src="js/boot.js" defer></script>
+    <footer>© 2027 Nedhir Merzoug</footer>
+  </main>
 </body>
 </html>
